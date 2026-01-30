@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-lang="page-title">地圖數據服務 | MapKing International</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- 自訂 CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-white text-gray-900">
+
+  <!-- Header -->
+  <header class="fixed top-0 w-full bg-white/90 backdrop-blur z-40 shadow-md">
+    <nav class="container mx-auto px-6 py-5 flex justify-between items-center">
+      <button id="mobileMenuButton" class="md:hidden text-3xl focus:outline-none z-50">☰</button>
+      <img src="assets/logo.png" alt="MapKing Logo" class="h-14">
+      <div class="hidden md:flex items-center gap-8 text-lg">
+        <a href="index.html" class="hover:text-blue-600" data-lang="home">首頁</a>
+        <a href="about.html" class="hover:text-blue-600" data-lang="about">關於我們</a>
+        <a href="solutions.html" class="hover:text-blue-600" data-lang="solutions">解決方案</a>
+        <a href="mapdata.html" class="hover:text-blue-600 font-bold" data-lang="mapdata">地圖數據服務</a>
+        <a href="drone.html" class="hover:text-blue-600" data-lang="drone">無人機專區</a>
+        <a href="news.html" class="hover:text-blue-600" data-lang="news">新聞與洞察</a>
+        <a href="contact.html" class="hover:text-blue-600" data-lang="contact">聯絡我們</a>
+        <a href="etaxi.html" class="hover:text-blue-600" data-lang="etaxi">eTaxi 平台</a>
+        <select id="langSelect" class="bg-transparent outline-none border border-gray-300 rounded px-3 py-1 text-sm">
+          <option value="zh-Hant">繁</option>
+          <option value="zh-Hans">簡</option>
+          <option value="en">EN</option>
+          <option value="ms">MY</option>
+        </select>
+      </div>
+      <div class="md:hidden w-10"></div>
+    </nav>
+
+    <div id="mobileMenuOverlay" class="fixed inset-0 bg-black/70 hidden z-40"></div>
+
+    <div id="mobileMenu" class="fixed inset-y-0 left-0 w-72 bg-white/98 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col backdrop-blur-md">
+      <div class="p-6 flex justify-between items-center border-b border-gray-200">
+        <img src="assets/logo.png" alt="Logo" class="h-10">
+        <button id="mobileMenuClose" class="text-3xl focus:outline-none">✕</button>
+      </div>
+      <div class="flex flex-col gap-6 p-6 text-lg bg-white flex-1">
+        <a href="index.html" class="hover:text-blue-600" data-lang="home">首頁</a>
+        <a href="about.html" class="hover:text-blue-600" data-lang="about">關於我們</a>
+        <a href="solutions.html" class="hover:text-blue-600" data-lang="solutions">解決方案</a>
+        <a href="mapdata.html" class="hover:text-blue-600 font-bold" data-lang="mapdata">地圖數據服務</a>
+        <a href="drone.html" class="hover:text-blue-600" data-lang="drone">無人機專區</a>
+        <a href="news.html" class="hover:text-blue-600" data-lang="news">新聞與洞察</a>
+        <a href="contact.html" class="hover:text-blue-600" data-lang="contact">聯絡我們</a>
+        <a href="etaxi.html" class="hover:text-blue-600" data-lang="etaxi">eTaxi 平台</a>
+        <select id="langSelectMobile" class="mt-8 bg-white border border-gray-300 rounded px-3 py-2 text-sm">
+          <option value="zh-Hant">繁</option>
+          <option value="zh-Hans">簡</option>
+          <option value="en">EN</option>
+          <option value="ms">MY</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-20 bg-gradient-to-b from-blue-50 to-white text-center">
+    <div class="container mx-auto px-6">
+      <h1 class="text-4xl md:text-6xl font-bold text-gray-900" data-lang="hero-title">地圖數據服務</h1>
+      <p class="mt-6 text-xl md:text-2xl text-gray-700 max-w-4xl mx-auto" data-lang="hero-subtitle">MapAsia.com – 亞洲領先的高精度地圖平台</p>
+      <div class="mt-12 flex flex-col sm:flex-row gap-6 justify-center">
+        <a href="#features" class="bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition" data-lang="learn-more">了解更多</a>
+        <a href="contact.html" class="border-2 border-blue-600 text-blue-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-600 hover:text-white transition" data-lang="contact-us">聯絡我們</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 平台優勢 -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-6 max-w-5xl">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <img src="assets/mapdata-platform.jpg" alt="MapAsia.com Platform" class="rounded-2xl shadow-2xl w-full">
+        </div>
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold mb-8" data-lang="platform-title">我們的優勢</h2>
+          <p class="text-lg text-gray-700 leading-relaxed" data-lang="platform-desc">
+            透過 MapAsia.com 平台，MapKing 提供亞洲最全面的高精度地圖數據，包括 HD Map、街景全景影像、POI 資訊，以及即時交通數據整合。<br><br>
+            我們的數據已廣泛應用於全球導航應用、自動駕駛開發與智慧城市項目，確保高精度與即時更新。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 數據類型卡片 -->
+  <section id="features" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-16" data-lang="data-title">主要數據類型</h2>
+      <div class="grid md:grid-cols-3 gap-12 max-w-6xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition text-center">
+          <h3 class="text-2xl font-bold mb-6" data-lang="hdmap-title">高解析度地圖（HD Map）</h3>
+          <p class="text-gray-700" data-lang="hdmap-desc">涵蓋亞洲主要城市的高精車道級地圖，支援自動駕駛與先進導航</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition text-center">
+          <h3 class="text-2xl font-bold mb-6" data-lang="streetview-title">街景全景影像</h3>
+          <p class="text-gray-700" data-lang="streetview-desc">360° 高清街景覆蓋香港、中國大陸、東南亞主要城市</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition text-center">
+          <h3 class="text-2xl font-bold mb-6" data-lang="poi-title">POI 興趣點數據</h3>
+          <p class="text-gray-700" data-lang="poi-desc">數百萬條精準 POI 資訊，包含地址、類別、營業時間等</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 bg-blue-600 text-white text-center">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold mb-8" data-lang="cta-title">需要地圖數據 API 或定制服務？</h2>
+      <a href="contact.html" class="bg-white text-blue-600 px-10 py-5 rounded-lg text-xl font-semibold hover:bg-gray-100 transition" data-lang="cta">立即聯絡我們</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="container mx-auto px-6 text-center">
+      <p data-lang="copyright">© 2025 MapKing International Limited. 版權所有。</p>
+    </div>
+  </footer>
+
+  <!-- 共用 JS -->
+  <script src="js/script.js"></script>
+  <script src="js/cms-loader.js"></script>
+
+  <!-- 地圖數據頁專屬翻譯 -->
+  <script>
+    const translations = {
+      'zh-Hant': {
+        'page-title': '地圖數據服務 | MapKing International',
+        'home': '首頁', 'about': '關於我們', 'solutions': '解決方案', 'mapdata': '地圖數據服務',
+        'drone': '無人機專區', 'news': '新聞與洞察', 'contact': '聯絡我們', 'etaxi': 'eTaxi 平台',
+        'hero-title': '地圖數據服務',
+        'hero-subtitle': 'MapAsia.com – 亞洲領先的高精度地圖平台',
+        'learn-more': '了解更多', 'contact-us': '聯絡我們',
+        'platform-title': '我們的優勢',
+        'platform-desc': '透過 MapAsia.com 平台，MapKing 提供亞洲最全面的高精度地圖數據，包括 HD Map、街景全景影像、POI 資訊，以及即時交通數據整合。<br><br>我們的數據已廣泛應用於全球導航應用、自動駕駛開發與智慧城市項目，確保高精度與即時更新。',
+        'data-title': '主要數據類型',
+        'hdmap-title': '高解析度地圖（HD Map）',
+        'hdmap-desc': '涵蓋亞洲主要城市的高精車道級地圖，支援自動駕駛與先進導航',
+        'streetview-title': '街景全景影像',
+        'streetview-desc': '360° 高清街景覆蓋香港、中國大陸、東南亞主要城市',
+        'poi-title': 'POI 興趣點數據',
+        'poi-desc': '數百萬條精準 POI 資訊，包含地址、類別、營業時間等',
+        'cta-title': '需要地圖數據 API 或定制服務？',
+        'cta': '立即聯絡我們',
+        'copyright': '© 2025 MapKing International Limited. 版權所有。'
+      },
+      'zh-Hans': {
+        'page-title': '地图数据服务 | MapKing International',
+        'hero-title': '地图数据服务',
+        'hero-subtitle': 'MapAsia.com – 亚洲领先的高精度地图平台',
+        'platform-title': '我们的优势',
+        'platform-desc': '通过 MapAsia.com 平台，MapKing 提供亚洲最全面的高精度地图数据，包括 HD Map、街景全景影像、POI 信息，以及实时交通数据整合。<br><br>我们的数据已广泛应用于全球导航应用、自动驾驶开发与智慧城市项目，确保高精度与实时更新。',
+        'data-title': '主要数据类型',
+        'hdmap-title': '高解析度地图（HD Map）',
+        'hdmap-desc': '覆盖亚洲主要城市的高精车道级地图，支持自动驾驶与先进导航',
+        'streetview-title': '街景全景影像',
+        'streetview-desc': '360° 高清街景覆盖香港、中国大陆、东南亚主要城市',
+        'poi-title': 'POI 兴趣点数据',
+        'poi-desc': '数百万条精准 POI 信息，包含地址、类别、营业时间等',
+        'cta-title': '需要地图数据 API 或定制服务？',
+        'cta': '立即联络我们',
+        'copyright': '© 2025 MapKing International Limited. 版权所有。'
+      },
+      'en': {
+        'page-title': 'Map Data Services | MapKing International',
+        'home': 'Home', 'about': 'About Us', 'solutions': 'Solutions', 'mapdata': 'Map Data Services',
+        'drone': 'Drone Zone', 'news': 'News & Insights', 'contact': 'Contact Us', 'etaxi': 'eTaxi Platform',
+        'hero-title': 'Map Data Services',
+        'hero-subtitle': 'MapAsia.com – Asia\'s Leading High-Precision Mapping Platform',
+        'learn-more': 'Learn More', 'contact-us': 'Contact Us',
+        'platform-title': 'Our Advantages',
+        'platform-desc': 'Through the MapAsia.com platform, MapKing provides the most comprehensive high-precision map data in Asia, including HD Map, Street View panoramic imagery, POI information, and real-time traffic data integration.<br><br>Our data is widely used in global navigation applications, autonomous driving development, and smart city projects, ensuring high accuracy and real-time updates.',
+        'data-title': 'Main Data Types',
+        'hdmap-title': 'High-Definition Maps (HD Map)',
+        'hdmap-desc': 'Lane-level high-precision maps covering major cities in Asia, supporting autonomous driving and advanced navigation',
+        'streetview-title': 'Street View Panoramic Imagery',
+        'streetview-desc': '360° high-definition Street View covering Hong Kong, Mainland China, and major Southeast Asian cities',
+        'poi-title': 'POI Data',
+        'poi-desc': 'Millions of accurate POI records including addresses, categories, business hours, and more',
+        'cta-title': 'Need Map Data API or Customized Services?',
+        'cta': 'Contact Us Now',
+        'copyright': '© 2025 MapKing International Limited. All Rights Reserved.'
+      },
+      'ms': {
+        'page-title': 'Perkhidmatan Data Peta | MapKing International',
+        'home': 'Laman Utama', 'about': 'Tentang Kami', 'solutions': 'Penyelesaian', 'mapdata': 'Perkhidmatan Data Peta',
+        'drone': 'Zon Drone', 'news': 'Berita & Wawasan', 'contact': 'Hubungi Kami', 'etaxi': 'Platform eTaxi',
+        'hero-title': 'Perkhidmatan Data Peta',
+        'hero-subtitle': 'MapAsia.com – Platform Peta Ketepatan Tinggi Terkemuka di Asia',
+        'learn-more': 'Ketahui Lebih Lanjut', 'contact-us': 'Hubungi Kami',
+        'platform-title': 'Kelebihan Kami',
+        'platform-desc': 'Melalui platform MapAsia.com, MapKing menyediakan data peta ketepatan tinggi paling komprehensif di Asia, termasuk HD Map, imej panorama Street View, maklumat POI, dan integrasi data trafik masa nyata.<br><br>Data kami telah digunakan secara meluas dalam aplikasi navigasi global, pembangunan pemanduan autonomi dan projek bandar pintar, memastikan ketepatan tinggi dan kemas kini masa nyata.',
+        'data-title': 'Jenis Data Utama',
+        'hdmap-title': 'Peta Definisi Tinggi (HD Map)',
+        'hdmap-desc': 'Peta tahap lorong ketepatan tinggi meliputi bandar utama di Asia, menyokong pemanduan autonomi dan navigasi lanjutan',
+        'streetview-title': 'Imej Panorama Street View',
+        'streetview-desc': 'Street View 360° definisi tinggi meliputi Hong Kong, Tanah Besar China dan bandar utama Asia Tenggara',
+        'poi-title': 'Data POI',
+        'poi-desc': 'Jutaan rekod POI tepat termasuk alamat, kategori, waktu operasi dan lain-lain',
+        'cta-title': 'Perlukan API Data Peta atau Perkhidmatan Tersuai?',
+        'cta': 'Hubungi Kami Sekarang',
+        'copyright': '© 2025 MapKing International Limited. Hak Cipta Terpelihara.'
+      }
+    };
+  </script>
+</body>
+</html>

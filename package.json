@@ -1,0 +1,19 @@
+{
+  "name": "mapking-website",
+  "version": "1.0.0",
+  "description": "MapKing International website with admin CMS",
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "migrate": "node scripts/migrate.js",
+    "seed-admin": "node scripts/seed-admin.js",
+    "setup-db": "node scripts/migrate.js && node scripts/seed-admin.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.0.0",
+    "@netlify/neon": "^0.1.0",
+    "bcryptjs": "^2.4.3",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {}
+}

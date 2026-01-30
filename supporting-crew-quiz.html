@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supporting Crew Quiz | MapKing International</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- 全站自訂 CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <!-- Confetti 動畫 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <style>
+    /* 水印 */
+    body::after {
+      content: "MapKing International - Internal Training Only";
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-45deg);
+      font-size: 60px;
+      color: rgba(0, 0, 0, 0.05);
+      pointer-events: none;
+      z-index: 10;
+      white-space: nowrap;
+      letter-spacing: 6px;
+    }
+    
+    /* 手機版水印縮小 */
+    @media (max-width: 768px) {
+      body::after {
+        font-size: 40px;
+      }
+    }
+    
+    /* 測驗樣式 */
+    input[type="radio"] {
+      transform: scale(1.3);
+      margin-right: 1rem;
+    }
+    
+    #timer {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #dc2626;
+    }
+    
+    /* 恭喜文字跳動動畫 */
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    .congrats-text {
+      animation: bounce 1s ease-in-out 3;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+
+  <!-- 簡化 Header -->
+  <header class="fixed top-0 w-full bg-white/90 backdrop-blur shadow-md z-40">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <img src="assets/logo.png" alt="MapKing Logo" class="h-10 md:h-12">
+      <a href="drone.html" class="text-blue-600 hover:underline text-sm md:text-base">← Back to Drone Zone</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-6 pt-32 pb-20 max-w-4xl mx-auto text-center">
+    <h1 class="text-4xl md:text-5xl font-bold mb-8">Supporting Crew Quick Quiz</h1>
+    <p class="text-xl md:text-2xl mb-12 text-gray-600">10 questions • 15 minutes timed • Passing: 80% (8/10)</p>
+
+    <!-- 開始畫面 -->
+    <div id="quizStart" class="mb-16">
+      <p class="text-lg mb-8">Click the button below to start the timed quiz</p>
+      <button id="startQuizBtn" class="btn-primary bg-blue-600 text-white px-12 py-6 rounded-lg shadow-lg hover:bg-blue-700 text-2xl">Start Quiz</button>
+    </div>
+
+    <!-- 計時器 -->
+    <div id="quizTimer" class="hidden mb-12">
+      <p class="text-2xl mb-4">Time Remaining:</p>
+      <p id="timer" class="text-5xl font-bold text-red-600">15:00</p>
+    </div>
+
+    <!-- 測驗內容 -->
+    <div id="quizContent" class="hidden">
+      <form id="quizForm" class="space-y-12 max-w-3xl mx-auto text-left">
+        <!-- Question 1 -->
+        <div class="bg-gray-50 p-8 rounded-xl shadow-lg">
+          <p class="text-xl font-semibold mb-6">1. What is the primary focus of the Supporting Crew role?</p>
+          <label class="block mb-4 text-lg"><input type="radio" name="q1" value="a" required> a) Command the SUA directly</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q1" value="b"> b) Provide supportive assistance to the Remote Pilot and Visual Observer</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q1" value="c"> c) Maintain primary VLOS at all times</label>
+          <label class="block text-lg"><input type="radio" name="q1" value="d"> d) Handle all client technical questions in detail</label>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="bg-gray-50 p-8 rounded-xl shadow-lg">
+          <p class="text-xl font-semibold mb-6">2. When assisting a client viewing the external monitor, what should you prioritize?</p>
+          <label class="block mb-4 text-lg"><input type="radio" name="q2" value="a" required> a) Answer every question in full technical detail</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q2" value="b"> b) Flight safety and your primary monitoring duties</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q2" value="c"> c) Stop monitoring to focus on the client</label>
+          <label class="block text-lg"><input type="radio" name="q2" value="d"> d) Let the client operate the monitor independently</label>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="bg-gray-50 p-8 rounded-xl shadow-lg">
+          <p class="text-xl font-semibold mb-6">3. Which log(s) should Supporting Crew help update?</p>
+          <label class="block mb-4 text-lg"><input type="radio" name="q3" value="a" required> a) None – logs are only for the Remote Pilot</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q3" value="b"> b) Battery Log, Maintenance Log, and Flight Record</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q3" value="c"> c) Only the client feedback form</label>
+          <label class="block text-lg"><input type="radio" name="q3" value="d"> d) Only the risk assessment form</label>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="bg-gray-50 p-8 rounded-xl shadow-lg">
+          <p class="text-xl font-semibold mb-6">4. What is the standard call-out for low battery (≤30%)?</p>
+          <label class="block mb-4 text-lg"><input type="radio" name="q4" value="a" required> a) "Battery Critical!"</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q4" value="b"> b) "Low Battery!"</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q4" value="c"> c) "Return Now!"</label>
+          <label class="block text-lg"><input type="radio" name="q4" value="d"> d) "Power Issue!"</label>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="bg-gray-50 p-8 rounded-xl shadow-lg">
+          <p class="text-xl font-semibold mb-6">5. Can Supporting Crew take over control of the SUA?</p>
+          <label class="block mb-4 text-lg"><input type="radio" name="q5" value="a" required> a) Yes, at any time if they want to</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q5" value="b"> b) Only if qualified (Advanced Rating) and in Remote Pilot incapacitation</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q5" value="c"> c) No, never</label>
+          <label class="block text-lg"><input type="radio" name="q5" value="d"> d) Yes, during normal flight for practice</label>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="bg-gray-50 p-8 rounded-xl shadow-lg">
+          <p class="text-xl font-semibold mb-6">6. What should you do if a client asks a complex technical question during flight?</p>
+          <label class="block mb-4 text-lg"><input type="radio" name="q6" value="a" required> a) Explain in detail immediately</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q6" value="b"> b) Defer politely to the Remote Pilot after landing</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q6" value="c"> c) Ignore the question to focus on monitoring</label>
+          <label class="block text-lg"><input type="radio" name="q6" value="d"> d) Ask the Visual Observer to answer</label>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="bg-gray-50 p-8 rounded-xl shadow-lg">
+          <p class="text-xl font-semibold mb-6">7. During pre-flight, Supporting Crew should assist with:</p>
+          <label class="block mb-4 text-lg"><input type="radio" name="q7" value="a" required> a) Only client briefing</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q7" value="b"> b) Equipment prep, battery checks, and cordon setup</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q7" value="c"> c) Primary VLOS planning</label>
+          <label class="block text-lg"><input type="radio" name="q7" value="d"> d) Final risk assessment approval</label>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="bg-gray-50 p-8 rounded-xl shadow-lg">
+          <p class="text-xl font-semibold mb-6">8. In a flyaway scenario, what should you call out?</p>
+          <label class="block mb-4 text-lg"><input type="radio" name="q8" value="a" required> a) "Lost Control!"</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q8" value="b"> b) "Flyaway!"</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q8" value="c"> c) "Emergency Landing!"</label>
+          <label class="block text-lg"><input type="radio" name="q8" value="d"> d) "Signal Lost!"</label>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="bg-gray-50 p-8 rounded-xl shadow-lg">
+          <p class="text-xl font-semibold mb-6">9. How often should Supporting Crew participate in recurrent training?</p>
+          <label class="block mb-4 text-lg"><input type="radio" name="q9" value="a" required> a) Only once at initial hiring</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q9" value="b"> b) At least with briefings and 2 hours flight experience in the last 12 months</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q9" value="c"> c) Every 24 months</label>
+          <label class="block text-lg"><input type="radio" name="q9" value="d"> d) Only when the Manual updates</label>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="bg-gray-50 p-8 rounded-xl shadow-lg">
+          <p class="text-xl font-semibold mb-6">10. What is the key principle for Supporting Crew?</p>
+          <label class="block mb-4 text-lg"><input type="radio" name="q10" value="a" required> a) Take over as much as possible</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q10" value="b"> b) Support safety and the team without overstepping roles</label>
+          <label class="block mb-4 text-lg"><input type="radio" name="q10" value="c"> c) Focus primarily on client entertainment</label>
+          <label class="block text-lg"><input type="radio" name="q10" value="d"> d) Maintain independent VLOS</label>
+        </div>
+
+        <div class="text-center mt-12">
+          <button type="submit" class="btn-primary bg-blue-600 text-white px-12 py-6 rounded-lg shadow-lg hover:bg-blue-700 text-2xl">Submit Quiz & See Results</button>
+        </div>
+      </form>
+
+      <!-- 結果頁面 -->
+      <div id="quizResults" class="mt-20 hidden">
+        <div id="congratsMessage" class="mb-12 hidden">
+          <h3 class="text-5xl font-bold text-green-600 congrats-text">Congratulations! You Passed! 🎉</h3>
+          <p class="text-3xl mt-6">Great job on mastering the Supporting Crew role!</p>
+        </div>
+        
+        <div id="failMessage" class="mb-12 hidden">
+          <h3 class="text-5xl font-bold text-red-600">Keep Practicing!</h3>
+          <p class="text-3xl mt-6">Review the document and try again.</p>
+        </div>
+        
+        <p id="scoreText" class="text-3xl font-semibold mb-12"></p>
+        
+        <!-- 分享分數 -->
+        <div class="mb-12">
+          <p class="text-xl mb-4">Share your score:</p>
+          <input id="shareText" type="text" readonly class="border-2 border-gray-300 p-4 rounded-lg text-center text-lg w-full max-w-md">
+          <button onclick="copyShareText()" class="mt-4 btn-primary bg-gray-600 text-white px-8 py-4 rounded-lg">Copy to Clipboard</button>
+        </div>
+        
+        <!-- 每題詳情 -->
+        <div id="answers" class="space-y-8 max-w-4xl mx-auto text-left"></div>
+        
+        <!-- 歷史記錄 -->
+        <div class="mt-16">
+          <h4 class="text-2xl font-bold mb-6">Your Quiz History (Recent 10)</h4>
+          <div id="historyList" class="space-y-3 text-lg"></div>
+        </div>
+        
+        <div class="mt-12">
+          <button onclick="location.reload()" class="text-blue-600 hover:underline text-xl">Retake Quiz</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Quiz Timer & Logic
+    let timerInterval;
+    let timeLeft = 900; // 15 minutes
+
+    document.getElementById('startQuizBtn').addEventListener('click', () => {
+      document.getElementById('quizStart').classList.add('hidden');
+      document.getElementById('quizTimer').classList.remove('hidden');
+      document.getElementById('quizContent').classList.remove('hidden');
+      
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        document.getElementById('timer').textContent = 
+          `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          document.getElementById('timer').textContent = '00:00';
+          alert('Time is up! The quiz will be auto-submitted.');
+          document.getElementById('quizForm').dispatchEvent(new Event('submit'));
+        }
+      }, 1000);
+    });
+
+    // Quiz Submission
+    document.getElementById('quizForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      clearInterval(timerInterval);
+      
+      const answers = {
+        q1: 'b', q2: 'b', q3: 'b', q4: 'b', q5: 'b',
+        q6: 'b', q7: 'b', q8: 'b', q9: 'b', q10: 'b'
+      };
+      
+      const explanations = {
+        q1: 'b) Supporting Crew provides backup and assistance, not direct command.',
+        q2: 'b) Safety and monitoring duties always come first over client interaction.',
+        q3: 'b) Supporting Crew helps update Battery Log (Form B), Maintenance Log (Form C), and Flight Record (Form A).',
+        q4: 'b) Standard call-out is "Low Battery!" when ≤30%.',
+        q5: 'b) Only if qualified and in specific incapacitation scenarios.',
+        q6: 'b) Politely defer complex questions to post-flight for safety.',
+        q7: 'b) Assist with prep, checks, and setup.',
+        q8: 'b) Call "Flyaway!" and note details for reporting.',
+        q9: 'b) Recurrent training includes briefings and relevant flight experience.',
+        q10: 'b) Support the team safely without overstepping defined roles.'
+      };
+      
+      let score = 0;
+      const total = 10;
+      const resultsDiv = document.getElementById('answers');
+      resultsDiv.innerHTML = '';
+      
+      for (let i = 1; i <= total; i++) {
+        const q = 'q' + i;
+        const selected = document.querySelector(`input[name="${q}"]:checked`);
+        const correct = answers[q];
+        if (selected && selected.value === correct) score++;
+        
+        const div = document.createElement('div');
+        div.className = 'bg-gray-50 p-6 rounded-xl shadow';
+        div.innerHTML = `<p class="text-xl font-semibold mb-3">Question ${i}:</p>
+                         <p class="${selected && selected.value === correct ? 'text-green-600 text-xl' : 'text-red-600 text-xl'}">
+                           ${selected ? (selected.value === correct ? 'Correct ✓' : 'Incorrect ✗') : 'No answer'}</p>
+                         <p class="mt-3 text-lg text-gray-700">${explanations[q]}</p>`;
+        resultsDiv.appendChild(div);
+      }
+      
+      const timeTaken = 900 - timeLeft;
+      const minutesTaken = Math.floor(timeTaken / 60);
+      const secondsTaken = timeTaken % 60;
+      const percentage = Math.round(score / total * 100);
+      const passed = score >= 8;
+      
+      if (passed) {
+        document.getElementById('congratsMessage').classList.remove('hidden');
+        confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+      } else {
+        document.getElementById('failMessage').classList.remove('hidden');
+      }
+      
+      document.getElementById('scoreText').textContent = 
+        `Score: ${score}/${total} (${percentage}%) • Time taken: ${minutesTaken}:${secondsTaken.toString().padStart(2, '0')}`;
+      
+      // 分享文字
+      const shareMsg = `I scored ${score}/10 (${percentage}%) on the MapKing Supporting Crew Quiz in ${minutesTaken}:${secondsTaken.toString().padStart(2, '0')}! ${passed ? 'Passed! 🎉' : 'Will try again!'}`;
+      document.getElementById('shareText').value = shareMsg;
+      
+      // localStorage 歷史
+      const history = JSON.parse(localStorage.getItem('supportingCrewQuizHistory') || '[]');
+      const now = new Date().toLocaleString();
+      history.unshift({ date: now, score: `${score}/${total}`, percentage: `${percentage}%`, time: `${minutesTaken}:${secondsTaken.toString().padStart(2, '0')}`, passed });
+      localStorage.setItem('supportingCrewQuizHistory', JSON.stringify(history.slice(0, 10)));
+      
+      // 顯示歷史
+      const historyList = document.getElementById('historyList');
+      historyList.innerHTML = '';
+      history.forEach(record => {
+        const p = document.createElement('p');
+        p.textContent = `${record.date} — ${record.score} (${record.percentage}) — Time: ${record.time} ${record.passed ? '✓ Passed' : '✗'}`;
+        historyList.appendChild(p);
+      });
+      
+      document.getElementById('quizForm').classList.add('hidden');
+      document.getElementById('quizResults').classList.remove('hidden');
+      document.getElementById('quizTimer').classList.add('hidden');
+    });
+    
+    function copyShareText() {
+      const input = document.getElementById('shareText');
+      input.select();
+      document.execCommand('copy');
+      alert('Score copied to clipboard!');
+    }
+    
+    // 頁面載入顯示歷史
+    window.addEventListener('load', () => {
+      const history = JSON.parse(localStorage.getItem('supportingCrewQuizHistory') || '[]');
+      if (history.length > 0) {
+        const historyList = document.getElementById('historyList');
+        if (historyList) {
+          historyList.innerHTML = '<p class="font-semibold mb-4">Previous attempts:</p>';
+          history.forEach(record => {
+            const p = document.createElement('p');
+            p.textContent = `${record.date} — ${record.score} (${record.percentage}) — Time: ${record.time} ${record.passed ? '✓' : '✗'}`;
+            historyList.appendChild(p);
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-lang="page-title">車隊管理與車聯網 | MapKing International</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+
+    select#langSelect,
+    select#langSelectMobile {
+      background-color: white;
+      color: #1f2937;
+    }
+    select#langSelect option,
+    select#langSelectMobile option {
+      background-color: white !important;
+      color: #1f2937 !important;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+
+  <!-- Header -->
+  <header class="fixed top-0 w-full bg-white/90 backdrop-blur z-40 shadow-md">
+    <nav class="container mx-auto px-6 py-5 flex justify-between items-center">
+      <button id="mobileMenuButton" class="md:hidden text-3xl focus:outline-none z-50">☰</button>
+      <img src="assets/logo.png" alt="MapKing Logo" class="h-14">
+      <div class="hidden md:flex items-center gap-8 text-lg">
+        <a href="index.html" class="hover:text-blue-600" data-lang="home">首頁</a>
+        <a href="about.html" class="hover:text-blue-600" data-lang="about">關於我們</a>
+        <a href="solutions.html" class="hover:text-blue-600" data-lang="solutions">解決方案</a>
+        <a href="mapdata.html" class="hover:text-blue-600" data-lang="mapdata">地圖數據服務</a>
+        <a href="drone.html" class="hover:text-blue-600" data-lang="drone">無人機專區</a>
+        <a href="news.html" class="hover:text-blue-600" data-lang="news">新聞與洞察</a>
+        <a href="contact.html" class="hover:text-blue-600" data-lang="contact">聯絡我們</a>
+        <select id="langSelect" class="bg-transparent outline-none border border-gray-300 rounded px-3 py-1 text-sm">
+          <option value="zh-Hant">繁</option>
+          <option value="zh-Hans">簡</option>
+          <option value="en">EN</option>
+          <option value="ms">MY</option>
+        </select>
+      </div>
+      <div class="md:hidden w-10"></div>
+    </nav>
+
+    <div id="mobileMenuOverlay" class="fixed inset-0 bg-black/70 hidden z-40"></div>
+
+    <div id="mobileMenu" class="fixed inset-y-0 left-0 w-72 bg-white/98 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col backdrop-blur-md">
+      <div class="p-6 flex justify-between items-center border-b border-gray-200">
+        <img src="assets/logo.png" alt="Logo" class="h-10">
+        <button id="mobileMenuClose" class="text-3xl focus:outline-none">✕</button>
+      </div>
+      <div class="flex flex-col gap-6 p-6 text-lg bg-white flex-1">
+        <a href="index.html" class="hover:text-blue-600" data-lang="home">首頁</a>
+        <a href="about.html" class="hover:text-blue-600" data-lang="about">關於我們</a>
+        <a href="solutions.html" class="hover:text-blue-600" data-lang="solutions">解決方案</a>
+        <a href="mapdata.html" class="hover:text-blue-600" data-lang="mapdata">地圖數據服務</a>
+        <a href="drone.html" class="hover:text-blue-600" data-lang="drone">無人機專區</a>
+        <a href="news.html" class="hover:text-blue-600" data-lang="news">新聞與洞察</a>
+        <a href="contact.html" class="hover:text-blue-600" data-lang="contact">聯絡我們</a>
+        <select id="langSelectMobile" class="mt-8 bg-white border border-gray-300 rounded px-3 py-2 text-sm">
+          <option value="zh-Hant">繁</option>
+          <option value="zh-Hans">簡</option>
+          <option value="en">EN</option>
+          <option value="ms">MY</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat" style="background-image: url('assets/fleet-hero.jpg');">
+    <!-- 暗層確保文字可讀 -->
+    <div class="absolute inset-0 bg-black/50"></div>
+
+    <!-- 半透明白底文字框 -->
+    <div class="relative text-center px-6 max-w-5xl z-10">
+      <div class="inline-block bg-white/90 backdrop-blur-md rounded-3xl px-10 py-12 shadow-2xl">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-gray-900" data-lang="hero-title">車隊管理與車聯網</h1>
+        <p class="mt-8 text-xl md:text-2xl text-gray-800" data-lang="hero-subtitle">專業GPS追蹤與物流優化解決方案</p>
+        <div class="mt-12 flex flex-col sm:flex-row gap-6 justify-center">
+          <a href="#features" class="bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition" data-lang="learn-more">了解更多</a>
+          <a href="contact.html" class="border-2 border-blue-600 text-blue-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-600 hover:text-white transition" data-lang="contact-us">聯絡我們</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 介紹區 -->
+  <section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6 max-w-5xl text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900" data-lang="intro-title">車隊管理系統是所有車輛運營的基礎</h2>
+      <p class="mt-8 text-xl text-gray-700 leading-relaxed" data-lang="intro">
+        MapKing 的車隊管理解決方案幫助企業有效應對行程偏差，實時收集車隊績效數據。<br>
+        透過即時監控，確保車輛嚴格遵守行程表，提升整體運營效率與安全水平。
+      </p>
+    </div>
+  </section>
+
+  <!-- 大公司客戶應用案例區 -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-16" data-lang="client-title">大型企業如何應用我們的方案</h2>
+      <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+        <div class="bg-gradient-to-br from-blue-50 to-white rounded-xl p-8 shadow-lg">
+          <h3 class="text-2xl font-semibold mb-6" data-lang="client1-title">物流與電召車企業</h3>
+          <p class="text-gray-700 leading-relaxed" data-lang="client1">
+            知名物流品牌與網約車平台使用 MapKing 系統，管理數百輛車隊。<br>
+            透過實時 GPS 追蹤與智能派車，減少空駛里程 20% 以上，提升司機響應速度，客戶滿意度顯著提高。
+          </p>
+        </div>
+        <div class="bg-gradient-to-br from-blue-50 to-white rounded-xl p-8 shadow-lg">
+          <h3 class="text-2xl font-semibold mb-6" data-lang="client2-title">跨國企業與政府機構</h3>
+          <p class="text-gray-700 leading-relaxed" data-lang="client2">
+            亞太區電訊公司與交通部門採用我們的車聯網方案，整合 BeiDou/GPS 雙衛星定位與 IoT 數據。<br>
+            實現車輛性能即時監控，降低事故率並優化路線，支援大規模車隊高效運作。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心功能區 -->
+  <section id="features" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-16" data-lang="features-title">核心功能</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto">
+        <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition">
+          <h3 class="text-2xl font-semibold mb-4" data-lang="feature1-title">實時GPS追蹤與位置監控</h3>
+          <p class="text-gray-700" data-lang="feature1">支援 GPS 與 BeiDou 雙衛星，即時掌握車輛位置、歷史軌跡與地理圍欄警報。</p>
+        </div>
+        <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition">
+          <h3 class="text-2xl font-semibold mb-4" data-lang="feature2-title">智能路線規劃與物流優化</h3>
+          <p class="text-gray-700" data-lang="feature2">自動計算最佳路線，整合交通數據，減少油耗與延誤。</p>
+        </div>
+        <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition">
+          <h3 class="text-2xl font-semibold mb-4" data-lang="feature3-title">駕駛行為分析與安全警報</h3>
+          <p class="text-gray-700" data-lang="feature3">監測超速、急煞、疲勞駕駛，即時推送警報降低風險。</p>
+        </div>
+        <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition">
+          <h3 class="text-2xl font-semibold mb-4" data-lang="feature4-title">油耗統計與保養提醒</h3>
+          <p class="text-gray-700" data-lang="feature4">詳細報告油耗與里程，自動提醒保養延長車輛壽命。</p>
+        </div>
+        <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition">
+          <h3 class="text-2xl font-semibold mb-4" data-lang="feature5-title">網約車與車聯網整合</h3>
+          <p class="text-gray-700" data-lang="feature5">無縫對接 e-Hailing 平台，提供 IoT 儀表板與雙向通訊。</p>
+        </div>
+        <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition">
+          <h3 class="text-2xl font-semibold mb-4" data-lang="feature6-title">全面報告與數據分析</h3>
+          <p class="text-gray-700" data-lang="feature6">自訂報告與績效指標，支援管理層快速決策。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 優勢區 -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-6 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12" data-lang="advantage-title">我們的優勢</h2>
+      <div class="grid md:grid-cols-3 gap-10 max-w-5xl mx-auto">
+        <div class="p-8">
+          <h3 class="text-2xl font-semibold mb-4" data-lang="adv1-title">價格合理，性價比高</h3>
+          <p class="text-gray-700" data-lang="adv1">無需高額初始投資，按車輛數量靈活計費，快速收回成本。相較國際品牌，我們提供本地化支援與更具競爭力的亞洲定價。</p>
+        </div>
+        <div class="p-8">
+          <h3 class="text-2xl font-semibold mb-4" data-lang="adv2-title">專業本地化服務</h3>
+          <p class="text-gray-700" data-lang="adv2">香港總部團隊提供快速響應，涵蓋系統安裝、培訓與持續優化。多年亞洲市場經驗，深懂本地交通與法規需求。</p>
+        </div>
+        <div class="p-8">
+          <h3 class="text-2xl font-semibold mb-4" data-lang="adv3-title">可靠穩定，數據安全</h3>
+          <p class="text-gray-700" data-lang="adv3">支援多衛星定位，系統穩定性高，數據加密傳輸。已服務多間大型企業，證明可靠度。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA 區 -->
+  <section class="py-20 bg-blue-600 text-white text-center">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold mb-8" data-lang="cta-title">準備提升您的車隊效率？</h2>
+      <p class="text-xl mb-8" data-lang="cta-subtitle">我們的專業團隊將為您提供免費咨詢與定制方案</p>
+      <a href="contact.html" class="bg-white text-blue-600 px-10 py-5 rounded-lg text-xl font-semibold hover:bg-gray-100 transition" data-lang="cta">立即聯絡我們</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="container mx-auto px-6 text-center">
+      <p data-lang="copyright">© 2025 MapKing International Limited. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      'zh-Hant': {
+        'page-title': '車隊管理與車聯網 | MapKing International',
+        'home': '首頁', 'about': '關於我們', 'solutions': '解決方案', 'mapdata': '地圖數據服務',
+        'drone': '無人機專區', 'news': '新聞與洞察', 'contact': '聯絡我們',
+        'hero-title': '車隊管理與車聯網',
+        'hero-subtitle': '專業GPS追蹤與物流優化解決方案',
+        'learn-more': '了解更多', 'contact-us': '聯絡我們',
+        'intro-title': '車隊管理系統是所有車輛運營的基礎',
+        'intro': 'MapKing 的車隊管理解決方案幫助企業有效應對行程偏差，實時收集車隊績效數據。<br>透過即時監控，確保車輛嚴格遵守行程表，提升整體運營效率與安全水平。',
+        'client-title': '大型企業如何應用我們的方案',
+        'client1-title': '物流與電召車企業',
+        'client1': '知名物流品牌與網約車平台使用 MapKing 系統，管理數百輛車隊。<br>透過實時 GPS 追蹤與智能派車，減少空駛里程 20% 以上，提升司機響應速度，客戶滿意度顯著提高。',
+        'client2-title': '跨國企業與政府機構',
+        'client2': '亞太區電訊公司與交通部門採用我們的車聯網方案，整合 BeiDou/GPS 雙衛星定位與 IoT 數據。<br>實現車輛性能即時監控，降低事故率並優化路線，支援大規模車隊高效運作。',
+        'features-title': '核心功能',
+        'feature1-title': '實時GPS追蹤與位置監控', 'feature1': '支援 GPS 與 BeiDou 雙衛星，即時掌握車輛位置、歷史軌跡與地理圍欄警報。',
+        'feature2-title': '智能路線規劃與物流優化', 'feature2': '自動計算最佳路線，整合交通數據，減少油耗與延誤。',
+        'feature3-title': '駕駛行為分析與安全警報', 'feature3': '監測超速、急煞、疲勞駕駛，即時推送警報降低風險。',
+        'feature4-title': '油耗統計與保養提醒', 'feature4': '詳細報告油耗與里程，自動提醒保養延長車輛壽命。',
+        'feature5-title': '網約車與車聯網整合', 'feature5': '無縫對接 e-Hailing 平台，提供 IoT 儀表板與雙向通訊。',
+        'feature6-title': '全面報告與數據分析', 'feature6': '自訂報告與績效指標，支援管理層快速決策。',
+        'advantage-title': '我們的優勢',
+        'adv1-title': '價格合理，性價比高',
+        'adv1': '無需高額初始投資，按車輛數量靈活計費，快速收回成本。相較國際品牌，我們提供本地化支援與更具競爭力的亞洲定價。',
+        'adv2-title': '專業本地化服務',
+        'adv2': '香港總部團隊提供快速響應，涵蓋系統安裝、培訓與持續優化。多年亞洲市場經驗，深懂本地交通與法規需求。',
+        'adv3-title': '可靠穩定，數據安全',
+        'adv3': '支援多衛星定位，系統穩定性高，數據加密傳輸。已服務多間大型企業，證明可靠度。',
+        'cta-title': '準備提升您的車隊效率？',
+        'cta-subtitle': '我們的專業團隊將為您提供免費咨詢與定制方案',
+        'cta': '立即聯絡我們',
+        'copyright': '© 2025 MapKing International Limited. 版權所有。'
+      },
+      'en': {
+        'page-title': 'Fleet Management & Connected Vehicles | MapKing International',
+        'home': 'Home', 'about': 'About Us', 'solutions': 'Solutions', 'mapdata': 'Map Data Services',
+        'drone': 'Drone Zone', 'news': 'News & Insights', 'contact': 'Contact Us',
+        'hero-title': 'Fleet Management & Connected Vehicles',
+        'hero-subtitle': 'Professional GPS Tracking and Logistics Optimization Solutions',
+        'learn-more': 'Learn More', 'contact-us': 'Contact Us',
+        'intro-title': 'Fleet Management System is the Foundation of All Vehicle Operations',
+        'intro': 'MapKing\'s fleet management solutions help enterprises effectively respond to schedule deviations and collect real-time fleet performance data.<br>Through instant monitoring, ensure vehicles strictly adhere to schedules, enhancing overall operational efficiency and safety.',
+        'client-title': 'How Large Enterprises Apply Our Solutions',
+        'client1-title': 'Logistics and Ride-Hailing Companies',
+        'client1': 'Renowned logistics brands and ride-hailing platforms use MapKing systems to manage hundreds of vehicles.<br>Real-time GPS tracking and intelligent dispatching reduce empty mileage by over 20%, improving driver response and customer satisfaction.',
+        'client2-title': 'Multinational Corporations and Government Agencies',
+        'client2': 'Telecom companies and transportation departments in Asia-Pacific adopt our connected vehicle solutions, integrating BeiDou/GPS dual satellites and IoT data.<br>Achieve instant vehicle performance monitoring, reduce accident rates, and optimize routes for large-scale fleets.',
+        'features-title': 'Core Features',
+        'feature1-title': 'Real-time GPS Tracking & Location Monitoring', 'feature1': 'Support GPS and BeiDou dual satellites for instant vehicle position, history playback, and geo-fencing alerts.',
+        'feature2-title': 'Intelligent Route Planning & Logistics Optimization', 'feature2': 'Automatically calculate optimal routes integrating traffic data to reduce fuel consumption and delays.',
+        'feature3-title': 'Driving Behavior Analysis & Safety Alerts', 'feature3': 'Monitor speeding, harsh braking, fatigue driving with instant alerts to reduce risks.',
+        'feature4-title': 'Fuel Consumption Statistics & Maintenance Reminders', 'feature4': 'Detailed fuel and mileage reports with automatic maintenance reminders to extend vehicle life.',
+        'feature5-title': 'e-Hailing & Connected Vehicle Integration', 'feature5': 'Seamless docking with ride-hailing platforms, providing IoT dashboards and two-way communication.',
+        'feature6-title': 'Comprehensive Reports & Data Analysis', 'feature6': 'Custom reports and performance metrics to support management decisions.',
+        'advantage-title': 'Our Advantages',
+        'adv1-title': 'Reasonable Pricing with High Cost-Performance',
+        'adv1': 'No high upfront investment, flexible per-vehicle billing with quick ROI. Compared to international brands, we offer localized support and competitive Asia pricing.',
+        'adv2-title': 'Professional Localized Service',
+        'adv2': 'Hong Kong headquarters team provides rapid response, covering installation, training, and ongoing optimization. Years of Asia market experience understanding local traffic and regulations.',
+        'adv3-title': 'Reliable, Stable, and Secure Data',
+        'adv3': 'Multi-satellite support for high stability, encrypted data transmission. Proven reliability serving multiple large enterprises.',
+        'cta-title': 'Ready to Enhance Your Fleet Efficiency?',
+        'cta-subtitle': 'Our professional team will provide free consultation and customized solutions',
+        'cta': 'Contact Us Now',
+        'copyright': '© 2025 MapKing International Limited. All Rights Reserved.'
+      }
+      // 可補上簡體與馬來文
+    };
+
+    function switchLanguage(lang) {
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        const key = el.getAttribute('data-lang');
+        if (translations[lang] && translations[lang][key]) {
+          if (el.tagName === 'P' && (key === 'intro' || key.startsWith('client') || key.startsWith('adv'))) {
+            el.innerHTML = translations[lang][key];
+          } else {
+            el.textContent = translations[lang][key];
+          }
+        }
+      });
+      document.title = translations[lang]['page-title'] || document.title;
+      document.documentElement.lang = lang === 'ms' ? 'ms' : lang;
+    }
+
+    document.getElementById('langSelect').addEventListener('change', e => switchLanguage(e.target.value));
+    document.getElementById('langSelectMobile').addEventListener('change', e => {
+      switchLanguage(e.target.value);
+      document.getElementById('langSelect').value = e.target.value;
+    });
+
+    // 手機選單
+    const mobileMenuButton = document.getElementById('mobileMenuButton');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+
+    const openMenu = () => {
+      mobileMenu.classList.remove('-translate-x-full');
+      mobileMenu.classList.add('translate-x-0');
+      mobileMenuOverlay.classList.remove('hidden');
+      mobileMenuOverlay.classList.add('block');
+    };
+
+    const closeMenu = () => {
+      mobileMenu.classList.remove('translate-x-0');
+      mobileMenu.classList.add('-translate-x-full');
+      mobileMenuOverlay.classList.remove('block');
+      mobileMenuOverlay.classList.add('hidden');
+    };
+
+    mobileMenuButton.addEventListener('click', openMenu);
+    mobileMenuClose.addEventListener('click', closeMenu);
+    mobileMenuOverlay.addEventListener('click', closeMenu);
+  </script>
+  <script src="js/cms-loader.js"></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Observer Training Document | MapKing International</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- 全站自訂 CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <!-- html2pdf.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  
+  <!-- 水印與行動版優化樣式 -->
+  <style>
+    /* 頁面水印 */
+    body::after {
+      content: "MapKing International - Internal Training Only";
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-45deg);
+      font-size: 80px;
+      font-weight: bold;
+      color: rgba(0, 0, 0, 0.08);
+      pointer-events: none;
+      z-index: 10;
+      white-space: nowrap;
+      letter-spacing: 8px;
+    }
+    
+    /* 手機版水印縮小 */
+    @media (max-width: 768px) {
+      body::after {
+        font-size: 50px;
+        letter-spacing: 4px;
+      }
+    }
+    
+    /* Accordion 樣式優化 */
+    details summary {
+      cursor: pointer;
+      list-style: none;
+      position: relative;
+      padding-right: 3rem;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::after {
+      content: '▼';
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: transform 0.3s ease;
+      font-size: 1.8rem;
+      color: #2563eb;
+    }
+    details[open] summary::after {
+      content: '▲';
+    }
+    
+    /* 手機版 accordion 調整 */
+    @media (max-width: 768px) {
+      details summary {
+        font-size: 1.375rem;
+        padding-right: 3.5rem;
+      }
+      details > div {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+    }
+    
+    /* 打印時強制展開 + 強化水印 */
+    @media print {
+      .no-print { display: none !important; }
+      body { padding: 2cm; margin: 0; background: white; }
+      .prose { max-width: none; }
+      details { page-break-inside: avoid; }
+      details, details[open] { display: block; }
+      details summary::after { display: none; }
+      
+      body::after {
+        font-size: 100px;
+        color: rgba(0, 0, 0, 0.15);
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 relative">
+
+  <!-- 簡化 Header -->
+  <header class="fixed top-0 w-full bg-white/90 backdrop-blur shadow-md z-40 no-print">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <img src="assets/logo.png" alt="MapKing Logo" class="h-10 md:h-12">
+      <a href="drone.html" class="text-blue-600 hover:underline text-sm md:text-base">← Back to Drone Zone</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-6 pt-24 pb-20 max-w-5xl mx-auto">
+    <div class="prose prose-lg mx-auto md:prose-xl">
+      <h1 class="text-4xl md:text-5xl font-bold text-center mb-8">Visual Observer Training Document</h1>
+      <p class="text-center text-gray-600 mb-12 text-base md:text-lg">Based on MKIL Operations Manual v0.26.1<br>Last updated: January 2026</p>
+      <hr class="mb-12">
+
+      <!-- Expand/Collapse All（手機隱藏） -->
+      <div class="text-center mb-8 no-print hidden md:block space-x-6">
+        <button id="expandAll" class="text-blue-600 hover:underline font-medium text-lg">Expand All Sections</button>
+        <span class="text-gray-400">|</span>
+        <button id="collapseAll" class="text-blue-600 hover:underline font-medium text-lg">Collapse All Sections</button>
+      </div>
+
+      <!-- Purpose（固定顯示） -->
+      <section class="mb-12 text-base md:text-lg leading-relaxed">
+        <p><strong>Purpose:</strong> This training document is designed specifically for Visual Observers (VOs) involved in advanced Small Unmanned Aircraft (SUA) operations under Mapking International Limited (MKIL) in Hong Kong. It draws directly from the MKIL Operations Manual (v0.26.1) to ensure compliance with the Civil Aviation Department (CAD) regulations under Cap. 448G. As a drone flight planner, my goal is to equip you with a clear understanding of your critical role in maintaining safety during SUA flights. This document focuses on your individual responsibilities—read it thoroughly, and refer to the full Operations Manual for broader context.<br><br>
+        Completion of this training is mandatory for all nominated VOs. You must demonstrate competency through assessment and maintain currency via recurrent training (e.g., at least two hours of flight time in the last 12 months, as applicable). Sign off on your understanding at the end of this document.</p>
+      </section>
+
+      <!-- Accordion Sections -->
+      <details open class="mb-8 border-l-4 border-blue-600 pl-6 bg-gray-50 rounded-r-lg shadow-md">
+        <summary class="text-2xl font-bold py-4">1. Introduction to Your Role</summary>
+        <div class="pb-6 text-base md:text-lg leading-relaxed">
+          <p>As a Visual Observer, you are an essential member of the flight team for every advanced SUA operation conducted by MKIL. Your primary function is to support the Remote Pilot by maintaining <strong>Visual Line of Sight (VLOS)</strong> with the SUA at all times. This ensures the team can detect and avoid hazards, preventing collisions or safety risks.<br><br>
+          <strong>Why your role matters:</strong> SUA operations in Hong Kong must comply with strict CAD rules, including maintaining VLOS to monitor the SUA's position, attitude, altitude, direction, and surrounding airspace. Without effective VLOS, operations could endanger people, property, or other aircraft—leading to accidents, regulatory violations, or permission revocation.<br><br>
+          <strong>Team context:</strong> You work alongside the Remote Pilot (who commands the SUA), the Accountable Manager (overall compliance), and optional Supporting Crew (for additional tasks). VLOS can be shared between you and the Remote Pilot, but one of you must always have eyes on the SUA. You are <strong>not</strong> to perform distracting duties; if needed, Supporting Crew handles those.<br><br>
+          <strong>Key Principle:</strong> Safety first. If at any time you believe the operation is unsafe, alert the Remote Pilot immediately to halt or land the SUA.</p>
+        </div>
+      </details>
+
+      <details class="mb-8 border-l-4 border-blue-600 pl-6 bg-gray-50 rounded-r-lg shadow-md">
+        <summary class="text-2xl font-bold py-4">2. Qualification Requirements</summary>
+        <div class="pb-6 text-base md:text-lg leading-relaxed">
+          <p>To serve as a Visual Observer:<br>
+          • Familiarize yourself with Hong Kong SUA regulations (Cap. 448G), CAD Advisory Circulars (e.g., AC005 for building surveys), permission conditions, and the MKIL Operations Manual.<br>
+          • Complete initial training and assessment on your duties, including practical simulations of VLOS maintenance and hazard detection.<br>
+          • Maintain competency: Participate in recurrent training, briefings, and at least two hours of relevant flight experience (test/training/actual operations) in the last 12 months.<br>
+          • Be physically and mentally fit for each operation—no alcohol, drugs (unless cleared), or fatigue. Declare your fitness during pre-flight briefings.<br>
+          • Training records must be logged and kept by the Accountable Manager for at least two years.<br><br>
+          <strong>Note:</strong> If you hold an Advanced Rating (like a Remote Pilot), you may assist in other capacities, but your VO duties remain focused on VLOS.</p>
+        </div>
+      </details>
+
+      <details class="mb-8 border-l-4 border-blue-600 pl-6 bg-gray-50 rounded-r-lg shadow-md">
+        <summary class="text-2xl font-bold py-4">3. Core Responsibilities and Duties</summary>
+        <div class="pb-6 text-base md:text-lg leading-relaxed">
+          <p>Your role is narrowly focused to avoid distraction. Do <strong>not</strong> take on tasks like monitoring telemetry (battery/satellites) unless specifically assigned and without compromising VLOS—these are often for Supporting Crew.</p>
+          <h3>Primary Duties:</h3>
+          <ol>
+            <li><strong>Maintain VLOS:</strong><br>
+              • Keep direct, unaided visual contact (corrective lenses allowed) with the SUA throughout the flight.<br>
+              • Continuously track the SUA's: Location, Attitude (orientation), Altitude, Direction of flight<br>
+              • Scan the airspace for hazards, including other aircraft, people, vehicles, vessels, structures, or environmental factors (e.g., birds, weather changes).</li>
+            <li><strong>Provide Collision Avoidance Information:</strong><br>
+              • Communicate <strong>continuously and effectively</strong> with the Remote Pilot.<br>
+              • Alert them to any potential hazards or if the SUA could become a risk to aircraft, people, or property.<br>
+              • Inform the Remote Pilot if the SUA approaches its maximum operating range limits (e.g., distance, altitude, or geo-fence boundaries).</li>
+            <li><strong>Support Safe Operations:</strong><br>
+              • During pre-flight briefings: Confirm understanding of the flight plan, risks, mitigation measures, and emergency procedures.<br>
+              • In-flight: Stay vigilant—do not engage in other activities (e.g., phone use, secondary monitoring unless assigned).<br>
+              • Post-flight: Participate in debriefs to discuss any issues or lessons learned.</li>
+          </ol>
+          <h3>What You Do NOT Do:</h3>
+          <ul>
+            <li>Command or control the SUA (that's the Remote Pilot's job).</li>
+            <li>Handle equipment assembly, battery charging, or logs (unless as Supporting Crew).</li>
+            <li>Perform duties that distract from VLOS—if the operation requires extra tasks, request Supporting Crew.</li>
+          </ul>
+          <p><strong>Compliance Reminder:</strong> All operations must adhere to CAD limits (e.g., altitude ≤300 ft AGL, speed ≤50 km/h, minimum 10-30m separation from uninvolved people/structures). For AC005 (building inspections), additional rules apply (e.g., ≤20 km/h speed, ≤30m from building).</p>
+        </div>
+      </details>
+
+      <details class="mb-8 border-l-4 border-blue-600 pl-6 bg-gray-50 rounded-r-lg shadow-md">
+        <summary class="text-2xl font-bold py-4">4. Procedures During Operations</summary>
+        <div class="pb-6 text-base md:text-lg leading-relaxed">
+          <p>Follow these step-by-step guidelines, integrated with the flight team's workflow.</p>
+          <h3>Pre-Flight:</h3>
+          <ul>
+            <li>Attend the Remote Pilot's briefing: Review flight plan, site survey (Form D), risk assessment (Form E—all risks mitigated to green), and permission conditions.</li>
+            <li>Confirm weather is suitable (e.g., good visibility, no rainstorm/tropical cyclone warnings).</li>
+            <li>Declare your health/fitness.</li>
+            <li>Test communication methods (e.g., verbal, walkie-talkie) with the team.</li>
+          </ul>
+          <h3>On-Site and Take-Off:</h3>
+          <ul>
+            <li>Walk the site with the team to validate surveys and identify new hazards.</li>
+            <li>Position yourself to maintain optimal VLOS (e.g., clear view of flight path).</li>
+            <li>Before take-off: Scan surroundings and confirm to Remote Pilot that the area is clear.</li>
+            <li>During take-off/hover check: Inform Remote Pilot of initial observations (e.g., stable attitude, no immediate hazards).</li>
+          </ul>
+          <h3>In-Flight:</h3>
+          <ul>
+            <li>Maintain constant VLOS and airspace scanning.</li>
+            <li>Provide real-time updates: "SUA at 50 ft, heading north, clear airspace" or "Hazard: Bird approaching from east."</li>
+            <li>Alert on range limits: "Approaching max distance—recommend return."</li>
+            <li>For AC005: Focus on close-proximity risks (e.g., building obstacles, public below).</li>
+          </ul>
+          <h3>Landing and Post-Flight:</h3>
+          <ul>
+            <li>Confirm landing area is clear.</li>
+            <li>After shutdown: Assist in debrief if needed (e.g., report any near-misses).</li>
+            <li>Log any observations in debrief notes for the Accountable Manager.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="mb-8 border-l-4 border-blue-600 pl-6 bg-gray-50 rounded-r-lg shadow-md">
+        <summary class="text-2xl font-bold py-4">5. Emergency Procedures</summary>
+        <div class="pb-6 text-base md:text-lg leading-relaxed">
+          <p>Emergencies require quick, clear communication. Use standardized call-outs to alert the team.</p>
+          <ul>
+            <li><strong>General Response:</strong> Maintain VLOS as long as possible. Prioritize safety—advise Remote Pilot to land or maneuver away from hazards.</li>
+            <li><strong>Specific Scenarios:</strong><br>
+              • <strong>Public/Aircraft Encroachment:</strong> Call "Public!" or "Aircraft!" + position (e.g., "Public approaching from south"). Advise Remote Pilot to hold, descend, or land.<br>
+              • <strong>Loss of GPS/Signal:</strong> Call "GPS Lost!" Maintain VLOS; support Remote Pilot in attitude mode recovery.<br>
+              • <strong>Low Battery:</strong> Call "Low Battery!" (at ≤30%). Confirm clear path for landing.<br>
+              • <strong>Flyaway/Loss of Control:</strong> Call "Flyaway!" Track SUA visually; provide heading/battery info to team for ATC/Police reporting.<br>
+              • <strong>Motor Failure/Fire:</strong> Call "Falling Drone!" or "Aircraft Fire!" Guide to clear landing area.</li>
+            <li><strong>Post-Emergency:</strong> Report details to Remote Pilot for logging and CAD notification if injury/damage occurs.</li>
+          </ul>
+          <p>If you spot any issue (e.g., SUA becoming a hazard), shout immediately and recommend halting the flight.</p>
+        </div>
+      </details>
+
+      <details class="mb-8 border-l-4 border-blue-600 pl-6 bg-gray-50 rounded-r-lg shadow-md">
+        <summary class="text-2xl font-bold py-4">6. Safety and Quality Assurance</summary>
+        <div class="pb-6 text-base md:text-lg leading-relaxed">
+          <ul>
+            <li>Participate in risk assessments and self-assessments (every 6 months).</li>
+            <li>Report any compliance issues to the Remote Pilot or Accountable Manager.</li>
+            <li>Lessons from occurrences (e.g., near-misses) will be shared in briefings—apply them to improve.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="mb-8 border-l-4 border-blue-600 pl-6 bg-gray-50 rounded-r-lg shadow-md">
+        <summary class="text-2xl font-bold py-4">7. Key Reminders</summary>
+        <div class="pb-6 text-base md:text-lg leading-relaxed">
+          <ul>
+            <li><strong>VLOS is Your Priority:</strong> Distractions = Danger. Stay focused.</li>
+            <li><strong>Communication:</strong> Clear, continuous—use protocols from briefings.</li>
+            <li><strong>Documentation:</strong> While not your primary task, ensure you're aware of forms (e.g., Flight Record Form A) for context.</li>
+            <li><strong>Updates:</strong> The Operations Manual may be amended—stay informed via the Accountable Manager.</li>
+            <li><strong>Legal Note:</strong> Non-compliance could lead to fines, permission loss, or legal action under Cap. 448G.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details open class="mb-8 border-l-4 border-blue-600 pl-6 bg-gray-50 rounded-r-lg shadow-md">
+        <summary class="text-2xl font-bold py-4">Acknowledgment</summary>
+        <div class="pb-6 text-base md:text-lg leading-relaxed">
+          <p class="mt-6">I, _________________________ (Name), have read and understood this Visual Observer Training Document. I commit to fulfilling my roles and responsibilities as outlined.<br><br>
+          Signature: _________________________ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Date: _________________________</p>
+
+          <p class="mt-12"><strong>Contact for Questions:</strong> Accountable Manager (Tom) at MKIL – Phone: 2740 9680.<br><br>
+          As Tom is not very clever and stupid, this document prepares you for effective, safe support in MKIL operations. Review it regularly! However, if you have any question, please still ask TOM, complain find Ada</p>
+        </div>
+      </details>
+
+      <!-- 操作按鈕 -->
+      <div class="mt-16 text-center no-print space-y-4 md:space-y-0 md:space-x-6">
+        <button onclick="generatePDF()" class="w-full md:w-auto btn-primary bg-green-600 text-white px-8 py-5 rounded-lg shadow-lg hover:bg-green-700 text-lg">Download as PDF</button>
+        <button onclick="window.print()" class="w-full md:w-auto btn-primary bg-blue-600 text-white px-8 py-5 rounded-lg shadow-lg hover:bg-blue-700 text-lg">Print Document</button>
+        <div class="mt-6">
+          <a href="drone.html" class="text-blue-600 hover:underline text-lg">← Back to Drone Zone</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // PDF 生成
+    function generatePDF() {
+      document.querySelectorAll('details').forEach(d => d.open = true);
+      const element = document.querySelector('main');
+      const opt = {
+        margin: 1,
+        filename: 'Visual_Observer_Training_Document.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'cm', format: 'a4', orientation: 'portrait' }
+      };
+      html2pdf().set(opt).from(element).save();
+    }
+
+    // Expand / Collapse All
+    document.getElementById('expandAll')?.addEventListener('click', () => {
+      document.querySelectorAll('details').forEach(d => d.open = true);
+    });
+    document.getElementById('collapseAll')?.addEventListener('click', () => {
+      document.querySelectorAll('details').forEach(d => d.open = false);
+    });
+  </script>
+</body>
+</html>

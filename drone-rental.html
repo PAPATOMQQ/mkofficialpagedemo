@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-lang="page-title">無人機租賃預約 | MapKing International</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- 自訂 CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-white text-gray-900">
+
+  <!-- Header (全站統一) -->
+  <header class="fixed top-0 w-full bg-white/90 backdrop-blur z-40 shadow-md">
+    <nav class="container mx-auto px-6 py-5 flex justify-between items-center">
+      <button id="mobileMenuButton" class="md:hidden text-3xl focus:outline-none z-50">☰</button>
+      <img src="assets/logo.png" alt="MapKing Logo" class="h-14">
+      <div class="hidden md:flex items-center gap-8 text-lg">
+        <a href="index.html" class="hover:text-blue-600" data-lang="home">首頁</a>
+        <a href="about.html" class="hover:text-blue-600" data-lang="about">關於我們</a>
+        <a href="solutions.html" class="hover:text-blue-600" data-lang="solutions">解決方案</a>
+        <a href="mapdata.html" class="hover:text-blue-600" data-lang="mapdata">地圖數據服務</a>
+        <a href="drone.html" class="hover:text-blue-600" data-lang="drone">無人機專區</a>
+        <a href="news.html" class="hover:text-blue-600" data-lang="news">新聞與洞察</a>
+        <a href="contact.html" class="hover:text-blue-600" data-lang="contact">聯絡我們</a>
+        <a href="etaxi.html" class="hover:text-blue-600" data-lang="etaxi">eTaxi 平台</a>
+        <select id="langSelect" class="bg-transparent outline-none border border-gray-300 rounded px-3 py-1 text-sm">
+          <option value="zh-Hant">繁</option>
+          <option value="zh-Hans">簡</option>
+          <option value="en">EN</option>
+          <option value="ms">MY</option>
+        </select>
+      </div>
+      <div class="md:hidden w-10"></div>
+    </nav>
+
+    <div id="mobileMenuOverlay" class="fixed inset-0 bg-black/70 hidden z-40"></div>
+
+    <div id="mobileMenu" class="fixed inset-y-0 left-0 w-72 bg-white/98 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col backdrop-blur-md">
+      <div class="p-6 flex justify-between items-center border-b border-gray-200">
+        <img src="assets/logo.png" alt="Logo" class="h-10">
+        <button id="mobileMenuClose" class="text-3xl focus:outline-none">✕</button>
+      </div>
+      <div class="flex flex-col gap-6 p-6 text-lg bg-white flex-1">
+        <a href="index.html" class="hover:text-blue-600" data-lang="home">首頁</a>
+        <a href="about.html" class="hover:text-blue-600" data-lang="about">關於我們</a>
+        <a href="solutions.html" class="hover:text-blue-600" data-lang="solutions">解決方案</a>
+        <a href="mapdata.html" class="hover:text-blue-600" data-lang="mapdata">地圖數據服務</a>
+        <a href="drone.html" class="hover:text-blue-600" data-lang="drone">無人機專區</a>
+        <a href="news.html" class="hover:text-blue-600" data-lang="news">新聞與洞察</a>
+        <a href="contact.html" class="hover:text-blue-600" data-lang="contact">聯絡我們</a>
+        <a href="etaxi.html" class="hover:text-blue-600" data-lang="etaxi">eTaxi 平台</a>
+        <select id="langSelectMobile" class="mt-8 bg-white border border-gray-300 rounded px-3 py-2 text-sm">
+          <option value="zh-Hant">繁</option>
+          <option value="zh-Hans">簡</option>
+          <option value="en">EN</option>
+          <option value="ms">MY</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative h-screen flex items-center justify-center bg-cover bg-center bg-no-repeat" style="background-image: url('assets/drone-rental-hero.jpg');">
+    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="relative text-center px-6 max-w-5xl z-10">
+      <div class="inline-block bg-white/90 backdrop-blur-md rounded-3xl px-10 py-12 shadow-2xl">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-gray-900" data-lang="hero-title">無人機租賃預約</h1>
+        <p class="mt-8 text-xl md:text-2xl text-gray-800" data-lang="hero-subtitle">企業級 DJI 無人機短期租借，含保險與技術支援</p>
+        <div class="mt-12 flex flex-col sm:flex-row gap-6 justify-center">
+          <a href="#step1" class="bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition" data-lang="start-booking">開始預約</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 租賃流程（步驟導航 + 表單） -->
+  <section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6 max-w-5xl">
+      <!-- 步驟導航 -->
+      <div class="flex justify-between mb-16 overflow-x-auto">
+        <button onclick="showStep(1)" class="step-btn flex-1 py-4 text-center border-b-2 border-gray-300 hover:border-blue-600 transition font-semibold" data-lang="step1">1. 選擇機型</button>
+        <button onclick="showStep(2)" class="step-btn flex-1 py-4 text-center border-b-2 border-gray-300 hover:border-blue-600 transition font-semibold" data-lang="step2">2. 日期與選項</button>
+        <button onclick="showStep(3)" class="step-btn flex-1 py-4 text-center border-b-2 border-gray-300 hover:border-blue-600 transition font-semibold" data-lang="step3">3. 額外服務</button>
+        <button onclick="showStep(4)" class="step-btn flex-1 py-4 text-center border-b-2 border-gray-300 hover:border-blue-600 transition font-semibold" data-lang="step4">4. 確認提交</button>
+      </div>
+
+      <form id="rentalForm" class="bg-white rounded-2xl shadow-2xl p-10 space-y-8">
+        <!-- 步驟 1: 選擇機型 -->
+        <div id="step1" class="step">
+          <h2 class="text-3xl font-bold mb-8 text-center" data-lang="step1-title">選擇無人機型號</h2>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-gray-50 rounded-xl p-6 shadow-md cursor-pointer hover:shadow-xl transition" onclick="selectModel('m300')">
+              <img src="assets/drone-m300.jpg" alt="DJI Matrice 300 RTK" class="w-full h-40 object-cover rounded-md mb-4">
+              <h3 class="text-xl font-bold mb-2">DJI Matrice 300 RTK</h3>
+              <p class="text-gray-700 mb-2">專業測繪/巡檢，55分鐘續航，IP45防水</p>
+              <p class="text-blue-600 font-semibold">HKD 3000 / 天</p>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-6 shadow-md cursor-pointer hover:shadow-xl transition" onclick="selectModel('m3t')">
+              <img src="assets/drone-m3t.jpg" alt="DJI Mavic 3 Thermal" class="w-full h-40 object-cover rounded-md mb-4">
+              <h3 class="text-xl font-bold mb-2">DJI Mavic 3 Thermal</h3>
+              <p class="text-gray-700 mb-2">熱成像檢測，45分鐘續航，640x512紅外</p>
+              <p class="text-blue-600 font-semibold">HKD 2000 / 天</p>
+            </div>
+            <div class="bg-gray-50 rounded-xl p-6 shadow-md cursor-pointer hover:shadow-xl transition" onclick="selectModel('m3e')">
+              <img src="assets/drone-m3e.jpg" alt="DJI Mavic 3 Enterprise" class="w-full h-40 object-cover rounded-md mb-4">
+              <h3 class="text-xl font-bold mb-2">DJI Mavic 3 Enterprise</h3>
+              <p class="text-gray-700 mb-2">多功能企業級，45分鐘續航，4/3 CMOS相機</p>
+              <p class="text-blue-600 font-semibold">HKD 1800 / 天</p>
+            </div>
+          </div>
+          <div class="text-center mt-8">
+            <button type="button" onclick="nextStep(2)" class="bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition" data-lang="next">下一步</button>
+          </div>
+        </div>
+
+        <!-- 步驟 2: 日期與聯絡資訊 -->
+        <div id="step2" class="step hidden">
+          <h2 class="text-3xl font-bold mb-8 text-center" data-lang="step2-title">日期與聯絡資訊</h2>
+          <div class="grid md:grid-cols-2 gap-8">
+            <div>
+              <label class="block text-lg font-medium mb-2" data-lang="start-date-label">租借開始日期 *</label>
+              <input type="date" id="startDate" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600">
+            </div>
+            <div>
+              <label class="block text-lg font-medium mb-2" data-lang="end-date-label">租借結束日期 *</label>
+              <input type="date" id="endDate" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600">
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-8 mt-6">
+            <div>
+              <label class="block text-lg font-medium mb-2" data-lang="name-label">姓名 *</label>
+              <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600" data-lang-placeholder="name-placeholder">
+            </div>
+            <div>
+              <label class="block text-lg font-medium mb-2" data-lang="company-label">公司名稱</label>
+              <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600" data-lang-placeholder="company-placeholder">
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-8 mt-6">
+            <div>
+              <label class="block text-lg font-medium mb-2" data-lang="email-label">電郵 *</label>
+              <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600" data-lang-placeholder="email-placeholder">
+            </div>
+            <div>
+              <label class="block text-lg font-medium mb-2" data-lang="phone-label">電話 *</label>
+              <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600" data-lang-placeholder="phone-placeholder">
+            </div>
+          </div>
+          <div class="text-center mt-8 flex justify-between">
+            <button type="button" onclick="prevStep(1)" class="border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-lg text-lg font-semibold hover:border-blue-600 transition" data-lang="prev">上一步</button>
+            <button type="button" onclick="nextStep(3)" class="bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition" data-lang="next">下一步</button>
+          </div>
+        </div>
+
+        <!-- 步驟 3: 額外服務 -->
+        <div id="step3" class="step hidden">
+          <h2 class="text-3xl font-bold mb-8 text-center" data-lang="step3-title">額外服務</h2>
+          <div>
+            <label class="block text-lg font-medium mb-4" data-lang="operator-label">是否需要專業操作員？</label>
+            <div class="flex gap-8">
+              <label class="flex items-center gap-3"><input type="radio" name="operator" value="yes" class="text-blue-600"> <span data-lang="yes">是 (+20% 加價)</span></label>
+              <label class="flex items-center gap-3"><input type="radio" name="operator" value="no" checked class="text-blue-600"> <span data-lang="no">否</span></label>
+            </div>
+          </div>
+          <div class="mt-6">
+            <label class="block text-lg font-medium mb-4" data-lang="location-label">使用地區</label>
+            <div class="flex gap-8">
+              <label class="flex items-center gap-3"><input type="radio" name="location" value="hk" checked class="text-blue-600"> <span data-lang="hk">香港</span></label>
+              <label class="flex items-center gap-3"><input type="radio" name="location" value="non-hk" class="text-blue-600"> <span data-lang="non-hk">香港以外地區 (+30% 加價)</span></label>
+            </div>
+          </div>
+          <div class="mt-6">
+            <label class="block text-lg font-medium mb-2" data-lang="notes-label">備註（可選）</label>
+            <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-600" data-lang-placeholder="notes-placeholder"></textarea>
+          </div>
+          <div class="text-center mt-8">
+            <p class="text-2xl font-bold mb-4" data-lang="estimate-label">預估金額：</p>
+            <p id="estimateAmount" class="text-3xl font-bold text-blue-600">$0</p>
+            <p class="text-sm text-gray-600 mt-4" data-lang="estimate-note">* 最終報價以公司確認為準</p>
+          </div>
+          <div class="text-center mt-8 flex justify-between">
+            <button type="button" onclick="prevStep(2)" class="border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-lg text-lg font-semibold hover:border-blue-600 transition" data-lang="prev">上一步</button>
+            <button type="button" onclick="nextStep(4)" class="bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition" data-lang="next">下一步</button>
+          </div>
+        </div>
+
+        <!-- 步驟 4: 確認提交 -->
+        <div id="step4" class="step hidden">
+          <h2 class="text-3xl font-bold mb-8 text-center" data-lang="step4-title">確認預約詳情</h2>
+          <div class="bg-gray-50 rounded-xl p-8 space-y-4">
+            <p id="confirm-model" class="text-lg"></p>
+            <p id="confirm-dates" class="text-lg"></p>
+            <p id="confirm-operator" class="text-lg"></p>
+            <p id="confirm-location" class="text-lg"></p>
+            <p id="confirm-notes" class="text-lg"></p>
+            <p id="confirm-total" class="text-2xl font-bold text-blue-600"></p>
+          </div>
+          <div class="text-center mt-8 flex justify-between">
+            <button type="button" onclick="prevStep(3)" class="border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-lg text-lg font-semibold hover:border-blue-600 transition" data-lang="prev">上一步</button>
+            <button type="submit" class="bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition" data-lang="submit">提交申請</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ 區 -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-6 max-w-5xl">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-16" data-lang="faq-title">常見問題</h2>
+      <div class="space-y-6">
+        <div class="bg-gray-50 rounded-xl p-6">
+          <h3 class="text-xl font-bold mb-4" data-lang="faq1-question">租賃流程如何？</h3>
+          <p class="text-gray-700" data-lang="faq1-answer">填寫表單後，我們將在24小時內聯絡確認可用性，並提供正式報價與合約。</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6">
+          <h3 class="text-xl font-bold mb-4" data-lang="faq2-question">是否包含保險？</h3>
+          <p class="text-gray-700" data-lang="faq2-answer">是，所有租賃設備包含基本責任險。建議用戶額外購買全面保險。</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6">
+          <h3 class="text-xl font-bold mb-4" data-lang="faq3-question">操作員服務包含什麼？</h3>
+          <p class="text-gray-700" data-lang="faq3-answer">專業持證操作員、現場支援、數據初步處理。適合無飛手經驗的用戶。</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6">
+          <h3 class="text-xl font-bold mb-4" data-lang="faq4-question">香港以外地區租賃如何？</h3>
+          <p class="text-gray-700" data-lang="faq4-answer">支援運輸，但需額外費用（運費 + 關稅）。請在備註說明地點。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="container mx-auto px-6 text-center">
+      <p data-lang="copyright">© 2025 MapKing International Limited. 版權所有。</p>
+    </div>
+  </footer>
+
+  <!-- 共用 JS -->
+  <script src="js/script.js"></script>
+  <script src="js/cms-loader.js"></script>
+
+  <!-- 無人機租賃頁專屬翻譯 + JS 邏輯 -->
+  <script>
+    const translations = {
+      'zh-Hant': {
+        'page-title': '無人機租賃預約 | MapKing International',
+        'home': '首頁', 'about': '關於我們', 'solutions': '解決方案', 'mapdata': '地圖數據服務',
+        'drone': '無人機專區', 'news': '新聞與洞察', 'contact': '聯絡我們', 'etaxi': 'eTaxi 平台',
+        'hero-title': '無人機租賃預約',
+        'hero-subtitle': '企業級 DJI 無人機短期租借，含保險與技術支援',
+        'start-booking': '開始預約',
+        'step1': '1. 選擇機型',
+        'step2': '2. 日期與聯絡資訊',
+        'step3': '3. 額外服務',
+        'step4': '4. 確認提交',
+        'step1-title': '選擇無人機型號',
+        'step2-title': '日期與聯絡資訊',
+        'step3-title': '額外服務',
+        'step4-title': '確認預約詳情',
+        'name-label': '姓名 *', 'name-placeholder': '您的姓名',
+        'company-label': '公司名稱', 'company-placeholder': '您的公司名稱（可選）',
+        'email-label': '電郵 *', 'email-placeholder': '您的電郵地址',
+        'phone-label': '電話 *', 'phone-placeholder': '您的聯絡電話',
+        'start-date-label': '租借開始日期 *',
+        'end-date-label': '租借結束日期 *',
+        'operator-label': '是否需要專業操作員？',
+        'yes': '是 (+20% 加價)', 'no': '否',
+        'location-label': '使用地區',
+        'hk': '香港', 'non-hk': '香港以外地區 (+30% 加價)',
+        'notes-label': '備註（可選）', 'notes-placeholder': '其他需求或特別要求',
+        'estimate-label': '預估金額：',
+        'estimate-note': '* 最終報價以公司確認為準',
+        'prev': '上一步', 'next': '下一步',
+        'submit': '提交申請',
+        'faq-title': '常見問題',
+        'faq1-question': '租賃流程如何？', 'faq1-answer': '填寫表單後，我們將在24小時內聯絡確認可用性，並提供正式報價與合約。',
+        'faq2-question': '是否包含保險？', 'faq2-answer': '是，所有租賃設備包含基本責任險。建議用戶額外購買全面保險。',
+        'faq3-question': '操作員服務包含什麼？', 'faq3-answer': '專業持證操作員、現場支援、數據初步處理。適合無飛手經驗的用戶。',
+        'faq4-question': '香港以外地區租賃如何？', 'faq4-answer': '支援運輸，但需額外費用（運費 + 關稅）。請在備註說明地點。',
+        'copyright': '© 2025 MapKing International Limited. 版權所有。'
+      },
+      'zh-Hans': {
+        'page-title': '无人机租赁预约 | MapKing International',
+        'hero-title': '无人机租赁预约',
+        'hero-subtitle': '企业级 DJI 无人机短期租借，含保险与技术支持',
+        'start-booking': '开始预约',
+        'step1': '1. 选择机型',
+        'step2': '2. 日期与联络信息',
+        'step3': '3. 额外服务',
+        'step4': '4. 确认提交',
+        'step1-title': '选择无人机型号',
+        'step2-title': '日期与联络信息',
+        'step3-title': '额外服务',
+        'step4-title': '确认预约详情',
+        'name-label': '姓名 *', 'name-placeholder': '您的姓名',
+        'company-label': '公司名称', 'company-placeholder': '您的公司名称（可选）',
+        'email-label': '电邮 *', 'email-placeholder': '您的电邮地址',
+        'phone-label': '电话 *', 'phone-placeholder': '您的联络电话',
+        'start-date-label': '租借开始日期 *',
+        'end-date-label': '租借结束日期 *',
+        'operator-label': '是否需要专业操作员？',
+        'yes': '是 (+20% 加价)', 'no': '否',
+        'location-label': '使用地区',
+        'hk': '香港', 'non-hk': '香港以外地区 (+30% 加价)',
+        'notes-label': '备注（可选）', 'notes-placeholder': '其他需求或特别要求',
+        'estimate-label': '预估金额：',
+        'estimate-note': '* 最终报价以公司确认为准',
+        'prev': '上一步', 'next': '下一步',
+        'submit': '提交申请',
+        'faq-title': '常见问题',
+        'faq1-question': '租赁流程如何？', 'faq1-answer': '填写表单后，我们将在24小时内联络确认可用性，并提供正式报价与合约。',
+        'faq2-question': '是否包含保险？', 'faq2-answer': '是，所有租赁设备包含基本责任险。建议用户额外购买全面保险。',
+        'faq3-question': '操作员服务包含什么？', 'faq3-answer': '专业持证操作员、现场支持、数据初步处理。适合无飞手经验的用户。',
+        'faq4-question': '香港以外地区租赁如何？', 'faq4-answer': '支持运输，但需额外费用（运费 + 关税）。请在备注说明地点。',
+        'copyright': '© 2025 MapKing International Limited. 版权所有。'
+      },
+      // 英文和馬來文翻譯保持原樣
+    };
+
+    // 步驟導航 JS
+    function showStep(step) {
+      document.querySelectorAll('.step').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`step${step}`).classList.remove('hidden');
+      document.querySelectorAll('.step-btn').forEach((btn, index) => {
+        btn.classList.toggle('border-blue-600 text-blue-600', index + 1 === step);
+      });
+      calculateEstimate();
+    }
+
+    function nextStep(step) {
+      showStep(step);
+    }
+
+    function prevStep(step) {
+      showStep(step);
+    }
+
+    // 機型選擇 JS
+    function selectModel(model) {
+      document.getElementById('droneModel').value = model;
+      calculateEstimate();
+      nextStep(2);
+    }
+
+    // 預估計算
+    function calculateEstimate() {
+      const model = document.getElementById('droneModel').value;
+      const start = document.getElementById('startDate').value;
+      const end = document.getElementById('endDate').value;
+      const operator = document.querySelector('input[name="operator"]:checked')?.value || 'no';
+      const location = document.querySelector('input[name="location"]:checked')?.value || 'hk';
+      const estimateAmount = document.getElementById('estimateAmount');
+
+      const prices = { m300: 3000, m3t: 2000, m3e: 1800 };
+      if (!model || !prices[model] || !start || !end) {
+        estimateAmount.textContent = '$0';
+        return;
+      }
+
+      const startDate = new Date(start);
+      const endDate = new Date(end);
+      const days = Math.max(1, Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1);
+      let total = days * prices[model];
+
+      if (operator === 'yes') total *= 1.2;
+      if (location === 'non-hk') total *= 1.3;
+
+      estimateAmount.textContent = '$' + total.toLocaleString();
+    }
+
+    // 確認詳情顯示
+    function showConfirm() {
+      const model = document.getElementById('droneModel').options[document.getElementById('droneModel').selectedIndex].text;
+      const start = document.getElementById('startDate').value;
+      const end = document.getElementById('endDate').value;
+      const operator = document.querySelector('input[name="operator"]:checked').nextSibling.textContent.trim();
+      const location = document.querySelector('input[name="location"]:checked').nextSibling.textContent.trim();
+      const notes = document.querySelector('textarea').value || '無';
+
+      document.getElementById('confirm-model').textContent = `機型：${model}`;
+      document.getElementById('confirm-dates').textContent = `日期：${start} 至 ${end}`;
+      document.getElementById('confirm-operator').textContent = `操作員：${operator}`;
+      document.getElementById('confirm-location').textContent = `地區：${location}`;
+      document.getElementById('confirm-notes').textContent = `備註：${notes}`;
+      document.getElementById('confirm-total').textContent = document.getElementById('estimateAmount').textContent;
+    }
+
+    document.getElementById('rentalForm').addEventListener('input', calculateEstimate);
+    document.getElementById('rentalForm').addEventListener('change', calculateEstimate);
+    document.getElementById('rentalForm').addEventListener('submit', e => {
+      e.preventDefault();
+      showConfirm();
+      alert('預約申請已提交！我們將盡快與您聯絡確認。');
+    });
+  </script>
+</body>
+</html>

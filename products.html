@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-lang="page-title">產品 | MapKing International</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- 自訂 CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-white text-gray-900">
+
+  <!-- Header -->
+  <header class="fixed top-0 w-full bg-white/90 backdrop-blur z-40 shadow-md">
+    <nav class="container mx-auto px-6 py-5 flex justify-between items-center">
+      <button id="mobileMenuButton" class="md:hidden text-3xl focus:outline-none z-50">☰</button>
+      <img src="assets/logo.png" alt="MapKing Logo" class="h-14">
+      <div class="hidden md:flex items-center gap-8 text-lg">
+        <a href="index.html" class="hover:text-blue-600" data-lang="home">首頁</a>
+        <a href="about.html" class="hover:text-blue-600" data-lang="about">關於我們</a>
+        <a href="solutions.html" class="hover:text-blue-600" data-lang="solutions">解決方案</a>
+        <a href="mapdata.html" class="hover:text-blue-600" data-lang="mapdata">地圖數據服務</a>
+        <a href="drone.html" class="hover:text-blue-600" data-lang="drone">無人機專區</a>
+        <a href="news.html" class="hover:text-blue-600" data-lang="news">新聞與洞察</a>
+        <a href="contact.html" class="hover:text-blue-600" data-lang="contact">聯絡我們</a>
+        <a href="products.html" class="hover:text-blue-600 font-bold" data-lang="products">產品</a>
+        <select id="langSelect" class="bg-transparent outline-none border border-gray-300 rounded px-3 py-1 text-sm">
+          <option value="zh-Hant">繁</option>
+          <option value="zh-Hans">簡</option>
+          <option value="en">EN</option>
+          <option value="ms">MY</option>
+        </select>
+      </div>
+      <div class="md:hidden w-10"></div>
+    </nav>
+
+    <div id="mobileMenuOverlay" class="fixed inset-0 bg-black/70 hidden z-40"></div>
+
+    <div id="mobileMenu" class="fixed inset-y-0 left-0 w-72 bg-white/98 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col backdrop-blur-md">
+      <div class="p-6 flex justify-between items-center border-b border-gray-200">
+        <img src="assets/logo.png" alt="Logo" class="h-10">
+        <button id="mobileMenuClose" class="text-3xl focus:outline-none">✕</button>
+      </div>
+      <div class="flex flex-col gap-6 p-6 text-lg bg-white flex-1">
+        <a href="index.html" class="hover:text-blue-600" data-lang="home">首頁</a>
+        <a href="about.html" class="hover:text-blue-600" data-lang="about">關於我們</a>
+        <a href="solutions.html" class="hover:text-blue-600" data-lang="solutions">解決方案</a>
+        <a href="mapdata.html" class="hover:text-blue-600" data-lang="mapdata">地圖數據服務</a>
+        <a href="drone.html" class="hover:text-blue-600" data-lang="drone">無人機專區</a>
+        <a href="news.html" class="hover:text-blue-600" data-lang="news">新聞與洞察</a>
+        <a href="contact.html" class="hover:text-blue-600" data-lang="contact">聯絡我們</a>
+        <a href="products.html" class="hover:text-blue-600 font-bold" data-lang="products">產品</a>
+        <select id="langSelectMobile" class="mt-8 bg-white border border-gray-300 rounded px-3 py-2 text-sm">
+          <option value="zh-Hant">繁</option>
+          <option value="zh-Hans">簡</option>
+          <option value="en">EN</option>
+          <option value="ms">MY</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-20 bg-gradient-to-b from-blue-50 to-white text-center">
+    <div class="container mx-auto px-6">
+      <h1 class="text-4xl md:text-6xl font-bold text-gray-900" data-lang="hero-title">產品</h1>
+      <p class="mt-6 text-xl md:text-2xl text-gray-700 max-w-4xl mx-auto" data-lang="hero-subtitle">平台資訊地理與智慧移動領先產品</p>
+    </div>
+  </section>
+
+  <!-- 產品卡片 -->
+  <section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 max-w-7xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition">
+          <img src="assets/product-mapasia.jpg" alt="MapAsia.com" class="w-full h-64 object-cover">
+          <div class="p-8">
+            <h3 class="text-2xl font-bold mb-4" data-lang="p1-title">MapAsia.com 地圖平台</h3>
+            <p class="text-gray-700 mb-6" data-lang="p1-desc">亞洲最全面高精度地圖數據服務，提供 HD Map、街景、POI 與即時交通資訊</p>
+            <a href="mapdata.html" class="text-blue-600 font-semibold hover:underline" data-lang="learn-more">了解更多 →</a>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition">
+          <img src="assets/product-fleet.jpg" alt="Fleet Management" class="w-full h-64 object-cover">
+          <div class="p-8">
+            <h3 class="text-2xl font-bold mb-4" data-lang="p2-title">車隊管理與車聯網系統</h3>
+            <p class="text-gray-700 mb-6" data-lang="p2-desc">即時 GPS 追蹤、路線優化、駕駛行為分析與 IoT 儀表板</p>
+            <a href="fleet.html" class="text-blue-600 font-semibold hover:underline" data-lang="learn-more">了解更多 →</a>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition">
+          <img src="assets/product-gis.jpg" alt="GIS Tools" class="w-full h-64 object-cover">
+          <div class="p-8">
+            <h3 class="text-2xl font-bold mb-4" data-lang="p3-title">專業 GIS 開發工具</h3>
+            <p class="text-gray-700 mb-6" data-lang="p3-desc">地圖 API、空間分析工具與企業級自訂開發套件</p>
+            <a href="contact.html" class="text-blue-600 font-semibold hover:underline" data-lang="contact-sales">聯絡銷售團隊 →</a>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition">
+          <img src="assets/product-drone.jpg" alt="Drone Systems" class="w-full h-64 object-cover">
+          <div class="p-8">
+            <h3 class="text-2xl font-bold mb-4" data-lang="p4-title">企業級無人機系統</h3>
+            <p class="text-gray-700 mb-6" data-lang="p4-desc">M300 RTK、Mavic 3T 等專業機型，支援測繪、監測與零售租賃</p>
+            <a href="drone.html" class="text-blue-600 font-semibold hover:underline" data-lang="rental-cta">立即預約租賃 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 bg-blue-600 text-white text-center">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold mb-8" data-lang="cta-title">準備好體驗我們的產品？</h2>
+      <a href="contact.html" class="bg-white text-blue-600 px-10 py-5 rounded-lg text-xl font-semibold hover:bg-gray-100 transition" data-lang="cta">聯絡我們獲取演示</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="container mx-auto px-6 text-center">
+      <p data-lang="copyright">© 2025 MapKing International Limited. 版權所有。</p>
+    </div>
+  </footer>
+
+  <!-- 共用 JS -->
+  <script src="js/script.js"></script>
+  <script src="js/cms-loader.js"></script>
+
+  <!-- 產品頁專屬翻譯 -->
+  <script>
+    const translations = {
+      'zh-Hant': {
+        'page-title': '產品 | MapKing International',
+        'home': '首頁', 'about': '關於我們', 'solutions': '解決方案', 'mapdata': '地圖數據服務',
+        'drone': '無人機專區', 'news': '新聞與洞察', 'contact': '聯絡我們', 'products': '產品',
+        'hero-title': '產品',
+        'hero-subtitle': '平台資訊地理與智慧移動領先產品',
+        'p1-title': 'MapAsia.com 地圖平台',
+        'p1-desc': '亞洲最全面高精度地圖數據服務，提供 HD Map、街景、POI 與即時交通資訊',
+        'p2-title': '車隊管理與車聯網系統',
+        'p2-desc': '即時 GPS 追蹤、路線優化、駕駛行為分析與 IoT 儀表板',
+        'p3-title': '專業 GIS 開發工具',
+        'p3-desc': '地圖 API、空間分析工具與企業級自訂開發套件',
+        'p4-title': '企業級無人機系統',
+        'p4-desc': 'M300 RTK、Mavic 3T 等專業機型，支援測繪、監測與零售租賃',
+        'learn-more': '了解更多 →',
+        'contact-sales': '聯絡銷售團隊 →',
+        'rental-cta': '立即預約租賃 →',
+        'cta-title': '準備好體驗我們的產品？',
+        'cta': '聯絡我們獲取演示',
+        'copyright': '© 2025 MapKing International Limited. 版權所有。'
+      },
+      'zh-Hans': {
+        'page-title': '产品 | MapKing International',
+        'hero-title': '产品',
+        'hero-subtitle': '平台信息地理与智慧移动领先产品',
+        'p1-title': 'MapAsia.com 地图平台',
+        'p1-desc': '亚洲最全面高精度地图数据服务，提供 HD Map、街景、POI 与实时交通资讯',
+        'p2-title': '车队管理与车联网系统',
+        'p2-desc': '实时 GPS 追踪、路线优化、驾驶行为分析与 IoT 仪表板',
+        'p3-title': '专业 GIS 开发工具',
+        'p3-desc': '地图 API、空间分析工具与企业级自订开发套件',
+        'p4-title': '企业级无人机系统',
+        'p4-desc': 'M300 RTK、Mavic 3T 等专业机型，支持测绘、监测与零售租赁',
+        'learn-more': '了解更多 →',
+        'contact-sales': '联络销售团队 →',
+        'rental-cta': '立即预约租赁 →',
+        'cta-title': '准备好体验我们的产品？',
+        'cta': '联络我们获取演示',
+        'copyright': '© 2025 MapKing International Limited. 版权所有。'
+      },
+      'en': {
+        'page-title': 'Products | MapKing International',
+        'home': 'Home', 'about': 'About Us', 'solutions': 'Solutions', 'mapdata': 'Map Data Services',
+        'drone': 'Drone Zone', 'news': 'News & Insights', 'contact': 'Contact Us', 'products': 'Products',
+        'hero-title': 'Products',
+        'hero-subtitle': 'Leading Geographic Information and Smart Mobility Platform Products',
+        'p1-title': 'MapAsia.com Mapping Platform',
+        'p1-desc': 'The most comprehensive high-precision map data service in Asia, providing HD Map, Street View, POI and real-time traffic information',
+        'p2-title': 'Fleet Management & Connected Vehicle System',
+        'p2-desc': 'Real-time GPS tracking, route optimization, driver behavior analysis and IoT dashboard',
+        'p3-title': 'Professional GIS Development Tools',
+        'p3-desc': 'Map API, spatial analysis tools and enterprise-level custom development kits',
+        'p4-title': 'Enterprise Drone Systems',
+        'p4-desc': 'Professional models such as M300 RTK and Mavic 3T, supporting surveying, monitoring and retail rental',
+        'learn-more': 'Learn More →',
+        'contact-sales': 'Contact Sales Team →',
+        'rental-cta': 'Book Rental Now →',
+        'cta-title': 'Ready to Experience Our Products?',
+        'cta': 'Contact Us for Demo',
+        'copyright': '© 2025 MapKing International Limited. All Rights Reserved.'
+      },
+      'ms': {
+        'page-title': 'Produk | MapKing International',
+        'home': 'Laman Utama', 'about': 'Tentang Kami', 'solutions': 'Penyelesaian', 'mapdata': 'Perkhidmatan Data Peta',
+        'drone': 'Zon Drone', 'news': 'Berita & Wawasan', 'contact': 'Hubungi Kami', 'products': 'Produk',
+        'hero-title': 'Produk',
+        'hero-subtitle': 'Produk Platform Maklumat Geografi dan Mobiliti Pintar Terkemuka',
+        'p1-title': 'Platform Pemetaan MapAsia.com',
+        'p1-desc': 'Perkhidmatan data peta ketepatan tinggi paling komprehensif di Asia, membekalkan HD Map, Street View, POI dan maklumat trafik masa nyata',
+        'p2-title': 'Sistem Pengurusan Armada dan IoT Kenderaan',
+        'p2-desc': 'Penjejakan GPS masa nyata, pengoptimuman laluan, analisis tingkah laku pemandu dan papan pemuka IoT',
+        'p3-title': 'Alat Pembangunan GIS Profesional',
+        'p3-desc': 'API peta, alat analisis spatial dan kit pembangunan tersuai untuk aplikasi peringkat perusahaan',
+        'p4-title': 'Sistem Drone Peringkat Perusahaan',
+        'p4-desc': 'Model profesional seperti M300 RTK dan Mavic 3T, menyokong pemetaan, pemantauan dan sewaan runcit',
+        'learn-more': 'Ketahui Lebih Lanjut →',
+        'contact-sales': 'Hubungi Pasukan Jualan →',
+        'rental-cta': 'Tempah Sewaan Sekarang →',
+        'cta-title': 'Bersedia Mengalami Produk Kami?',
+        'cta': 'Hubungi Kami untuk Demo',
+        'copyright': '© 2025 MapKing International Limited. Hak Cipta Terpelihara.'
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supporting Crew Training Document | MapKing International</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- 全站自訂 CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <!-- html2pdf.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  
+  <!-- 水印與行動版優化樣式 -->
+  <style>
+    /* 頁面水印 */
+    body::after {
+      content: "MapKing International - Internal Training Only";
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-45deg);
+      font-size: 80px;
+      font-weight: bold;
+      color: rgba(0, 0, 0, 0.08);
+      pointer-events: none;
+      z-index: 10;
+      white-space: nowrap;
+      letter-spacing: 8px;
+    }
+    
+    /* 手機版水印縮小 */
+    @media (max-width: 768px) {
+      body::after {
+        font-size: 50px;
+        letter-spacing: 4px;
+      }
+    }
+    
+    /* Accordion 樣式優化 */
+    details summary {
+      cursor: pointer;
+      list-style: none;
+      position: relative;
+      padding-right: 3rem;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::after {
+      content: '▼';
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: transform 0.3s ease;
+      font-size: 1.8rem;
+      color: #2563eb;
+    }
+    details[open] summary::after {
+      content: '▲';
+    }
+    
+    /* 手機版 accordion 調整 */
+    @media (max-width: 768px) {
+      details summary {
+        font-size: 1.375rem;
+        padding-right: 3.5rem;
+      }
+      details > div {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+    }
+    
+    /* 打印時強制展開 + 強化水印 */
+    @media print {
+      .no-print { display: none !important; }
+      body { padding: 2cm; margin: 0; background: white; }
+      .prose { max-width: none; }
+      details { page-break-inside: avoid; }
+      details, details[open] { display: block; }
+      details summary::after { display: none; }
+      
+      body::after {
+        font-size: 100px;
+        color: rgba(0, 0, 0, 0.15);
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 relative">
+
+  <!-- 簡化 Header -->
+  <header class="fixed top-0 w-full bg-white/90 backdrop-blur shadow-md z-40 no-print">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <img src="assets/logo.png" alt="MapKing Logo" class="h-10 md:h-12">
+      <a href="drone.html" class="text-blue-600 hover:underline text-sm md:text-base">← Back to Drone Zone</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-6 pt-24 pb-20 max-w-5xl mx-auto">
+    <div class="prose prose-lg mx-auto md:prose-xl">
+      <h1 class="text-4xl md:text-5xl font-bold text-center mb-8">Supporting Crew Training Document</h1>
+      <p class="text-center text-gray-600 mb-12 text-base md:text-lg">Based on MKIL Operations Manual v0.26.1<br>Last updated: January 2026</p>
+      <hr class="mb-12">
+
+      <!-- Expand/Collapse All（手機隱藏） -->
+      <div class="text-center mb-8 no-print hidden md:block space-x-6">
+        <button id="expandAll" class="text-blue-600 hover:underline font-medium text-lg">Expand All Sections</button>
+        <span class="text-gray-400">|</span>
+        <button id="collapseAll" class="text-blue-600 hover:underline font-medium text-lg">Collapse All Sections</button>
+      </div>
+
+      <!-- Purpose（固定顯示） -->
+      <section class="mb-12 text-base md:text-lg leading-relaxed">
+        <p><strong>Purpose:</strong> This training document is designed specifically for Supporting Crew members involved in advanced Small Unmanned Aircraft (SUA) operations under MapKing International Limited (MKIL) in Hong Kong. It draws directly from the MKIL Operations Manual (v0.26.1) to ensure compliance with the Civil Aviation Department (CAD) regulations under Cap. 448G. As a drone flight planner, my goal is to equip you with a clear understanding of your supportive role in enhancing safety and efficiency during SUA flights. This document focuses on your individual responsibilities—read it thoroughly, and refer to the full Operations Manual for broader context.<br><br>
+        Completion of this training is mandatory for all nominated Supporting Crew. You must demonstrate competency through assessment and maintain currency via recurrent training (e.g., at least two hours of flight time in the last 12 months, as applicable). Sign off on your understanding at the end of this document.</p>
+      </section>
+
+      <!-- Accordion Sections -->
+      <details open class="mb-8 border-l-4 border-blue-600 pl-6 bg-gray-50 rounded-r-lg shadow-md">
+        <summary class="text-2xl font-bold py-4">1. Introduction to Your Role</summary>
+        <div class="pb-6 text-base md:text-lg leading-relaxed">
+          <p>As Supporting Crew, you are deployed based on the scale and complexity of the SUA operation to assist the Remote Pilot and Visual Observer. Your role is flexible and supportive, focusing on monitoring, lookout, and logistical tasks to ensure smooth, safe flights. You do <strong>not</strong> command the SUA but provide critical backup to the core team.<br><br>
+          <strong>Why your role matters:</strong> Advanced operations (e.g., building surveys under AC005) can involve risks like close-proximity flying or public areas. Your assistance helps maintain safety separations, monitor parameters, and handle emergencies, preventing accidents or regulatory issues under Cap. 448G.<br><br>
+          <strong>Team context:</strong> You work with the Remote Pilot (commands the SUA), Visual Observer (maintains VLOS), and Accountable Manager (overall compliance). Deployment is optional but recommended for complex jobs. If qualified (Advanced Rating), you may take over as Remote Pilot in emergencies.<br><br>
+          <strong>Client Interaction Note:</strong> For operations where clients use an external monitor/device to watch the flight in real-time, you will assist them. This includes helping them view the monitor and answering basic questions. You don't need pilot-level expertise—just enough knowledge to explain simple aspects like flight progress or safety measures. Prioritize your primary duties; if questions distract, politely defer to post-flight or the Remote Pilot.<br><br>
+          <strong>Key Principle:</strong> Support safety and the team. If you spot a risk, alert immediately. Balance client help without compromising flight monitoring.</p>
+        </div>
+      </details>
+
+      <details class="mb-8 border-l-4 border-blue-600 pl-6 bg-gray-50 rounded-r-lg shadow-md">
+        <summary class="text-2xl font-bold py-4">2. Qualification Requirements</summary>
+        <div class="pb-6 text-base md:text-lg leading-relaxed">
+          <p>To serve as Supporting Crew:<br>
+          • Familiarize yourself with Hong Kong SUA regulations (Cap. 448G), CAD Advisory Circulars (e.g., AC005), permission conditions, and the MKIL Operations Manual.<br>
+          • Complete initial training and assessment on your duties, including practical simulations of monitoring, lookout, and client assistance.<br>
+          • Maintain competency: Participate in recurrent training, briefings, and at least two hours of relevant flight experience (test/training/actual operations) in the last 12 months.<br>
+          • Be physically and mentally fit for each operation—no alcohol, drugs (unless cleared), or fatigue. Declare your fitness during pre-flight briefings.<br>
+          • If qualified as a Remote Pilot (Advanced Rating), understand handover procedures for incapacitation scenarios.<br>
+          • Training records must be logged and kept by the Accountable Manager for at least two years.<br><br>
+          <strong>Client-Specific Training:</strong> Practice basic explanations (e.g., "This monitor shows battery level and flight path") and polite responses (e.g., "I'll note that for the pilot to address after landing").</p>
+        </div>
+      </details>
+
+      <details class="mb-8 border-l-4 border-blue-600 pl-6 bg-gray-50 rounded-r-lg shadow-md">
+        <summary class="text-2xl font-bold py-4">3. Core Responsibilities and Duties</summary>
+        <div class="pb-6 text-base md:text-lg leading-relaxed">
+          <p>Your duties are assistive and can vary by operation. Focus on not distracting the Remote Pilot or Visual Observer.</p>
+          <h3>Primary Duties:</h3>
+          <ol>
+            <li><strong>Assist with Checks and Logs:</strong><br>
+              • Help complete pre-flight and post-flight checks (e.g., SUA assembly, battery charging per manufacturer guidelines).<br>
+              • Update logs: Battery Log (Form B), Maintenance Log (Form C), Flight Record (Form A).<br>
+              • Ensure batteries are stored safely (half-charge in bags, cool temperatures) and never use damaged ones.</li>
+            <li><strong>Monitor Flight Parameters:</strong><br>
+              • Use an independent monitor to track SUA data: battery level, satellites tracked, flight path compliance, images captured.<br>
+              • Keep the Remote Pilot updated constantly (e.g., "Battery at 40%, 8 satellites").</li>
+            <li><strong>Maintain Lookout and Area Security:</strong><br>
+              • Watch for uninvolved people, vehicles, vessels, or structures approaching minimum separations (10-30m based on speed).<br>
+              • Assist in cordoning the area (cones, tape, signs) and advise public to stay clear.<br>
+              • Alert the Remote Pilot to emergencies (e.g., low battery/satellites reaching minimums).</li>
+            <li><strong>Support Operation Execution:</strong><br>
+              • Ensure the flight follows the plan (e.g., path, altitude ≤300 ft AGL normally, ≤100 ft from structure for AC005).<br>
+              • If qualified, take over control in Remote Pilot incapacitation (per procedures; you become the Remote Pilot).</li>
+            <li><strong>Client Assistance During Flight:</strong><br>
+              • Help clients view the external monitor/device (e.g., adjust view, explain basic displays like "This shows the drone's altitude").<br>
+              • Answer simple questions (e.g., "How long will the flight last?" based on the plan). You don't need deep technical knowledge—stick to facts from briefings.<br>
+              • If a question is complex, say: "That's a great question; I'll have the pilot explain in detail after we land safely."<br>
+              • Prioritize flight safety—do not let client interactions distract from monitoring or alerts.</li>
+          </ol>
+          <h3>What You Do NOT Do:</h3>
+          <ul>
+            <li>Command the SUA unless taking over as qualified Remote Pilot.</li>
+            <li>Maintain primary VLOS (that's the Visual Observer).</li>
+            <li>Handle client questions that require pilot expertise—defer appropriately.</li>
+            <li>Perform distracting tasks; your role is supportive.</li>
+          </ul>
+          <p><strong>Compliance Reminder:</strong> Operations must follow CAD limits (e.g., speed ≤50 km/h, no drops, one SUA per pilot). For AC005, emphasize close-proximity safety (rotor guards, obstacle avoidance).</p>
+        </div>
+      </details>
+
+      <details class="mb-8 border-l-4 border-blue-600 pl-6 bg-gray-50 rounded-r-lg shadow-md">
+        <summary class="text-2xl font-bold py-4">4. Procedures During Operations</summary>
+        <div class="pb-6 text-base md:text-lg leading-relaxed">
+          <p>Integrate with the team's workflow.</p>
+          <h3>Pre-Flight:</h3>
+          <ul>
+            <li>Attend Remote Pilot's briefing: Review flight plan, risks (Form E—all green), site survey (Form D), emergencies.</li>
+            <li>Assist in equipment prep, battery checks (≥85% charge), weather confirmation.</li>
+            <li>Set up cordons and client monitor if applicable; brief on basic viewing.</li>
+          </ul>
+          <h3>On-Site and Take-Off:</h3>
+          <ul>
+            <li>Walk site to spot new hazards; clear take-off area.</li>
+            <li>During hover check: Confirm parameters and clear surroundings.</li>
+            <li>Help client start viewing; answer initial questions.</li>
+          </ul>
+          <h3>In-Flight:</h3>
+          <ul>
+            <li>Monitor telemetry and lookout continuously.</li>
+            <li>Provide updates: "Satellites at 7, battery stable."</li>
+            <li>Alert on issues: "Public approaching—south side."</li>
+            <li>Assist client: Explain ongoing displays without stopping your duties.</li>
+          </ul>
+          <h3>Landing and Post-Flight:</h3>
+          <ul>
+            <li>Clear landing area; confirm path.</li>
+            <li>Assist in shutdown, disassembly, post-flight checks (Form F Part II).</li>
+            <li>Participate in debrief; note client feedback for improvements.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="mb-8 border-l-4 border-blue-600 pl-6 bg-gray-50 rounded-r-lg shadow-md">
+        <summary class="text-2xl font-bold py-4">5. Emergency Procedures</summary>
+        <div class="pb-6 text-base md:text-lg leading-relaxed">
+          <p>Use clear call-outs for quick team response.</p>
+          <ul>
+            <li><strong>General Response:</strong> Prioritize alerts; maintain lookout. Assist in clearing paths for landing.</li>
+            <li><strong>Specific Scenarios:</strong><br>
+              • <strong>Public/Aircraft Encroachment:</strong> Call "Public!" or "Aircraft!" + position. Clear landing area; inform Remote Pilot.<br>
+              • <strong>Low Battery/GPS Loss:</strong> Call "Low Battery!" (≤30%) or "GPS Lost!" (≤6 satellites). Confirm clear path.<br>
+              • <strong>Flyaway/Loss of Control:</strong> Call "Flyaway!" Note time, heading, battery for ATC/Police report (Tel: 2910 6822).<br>
+              • <strong>Motor Failure/Fire:</strong> Call "Falling Drone!" or "Aircraft Fire!" Guide to safe landing; call Fire Services if needed.</li>
+            <li><strong>Client in Emergencies:</strong> Briefly explain to client (e.g., "We're landing safely due to low battery") but focus on team support.</li>
+          </ul>
+          <p>Report all to Remote Pilot for logging/CAD notification.</p>
+        </div>
+      </details>
+
+      <details class="mb-8 border-l-4 border-blue-600 pl-6 bg-gray-50 rounded-r-lg shadow-md">
+        <summary class="text-2xl font-bold py-4">6. Safety and Quality Assurance</summary>
+        <div class="pb-6 text-base md:text-lg leading-relaxed">
+          <ul>
+            <li>Help with risk assessments and self-assessments (every 6 months).</li>
+            <li>Report issues to Remote Pilot or Accountable Manager.</li>
+            <li>Incorporate lessons from occurrences in future ops.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="mb-8 border-l-4 border-blue-600 pl-6 bg-gray-50 rounded-r-lg shadow-md">
+        <summary class="text-2xl font-bold py-4">7. Key Reminders</summary>
+        <div class="pb-6 text-base md:text-lg leading-relaxed">
+          <ul>
+            <li><strong>Supportive Focus:</strong> Enhance team safety; don't overstep roles.</li>
+            <li><strong>Client Help:</strong> Be helpful but basic—safety first.</li>
+            <li><strong>Communication:</strong> Clear updates; use briefed protocols.</li>
+            <li><strong>Documentation:</strong> Assist with forms for compliance.</li>
+            <li><strong>Updates:</strong> Stay informed on Manual amendments.</li>
+            <li><strong>Legal Note:</strong> Non-compliance risks fines or permission loss under Cap. 448G.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details open class="mb-8 border-l-4 border-blue-600 pl-6 bg-gray-50 rounded-r-lg shadow-md">
+        <summary class="text-2xl font-bold py-4">Acknowledgment</summary>
+        <div class="pb-6 text-base md:text-lg leading-relaxed">
+          <p class="mt-6">I, _________________________ (Name), have read and understood this Supporting Crew Training Document. I commit to fulfilling my roles and responsibilities as outlined.<br><br>
+          Signature: _________________________ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Date: _________________________</p>
+
+          <p class="mt-12"><strong>Contact for Questions:</strong> Accountable Manager (Tom) at MKIL – Phone: 2740 9680.<br><br>
+          As Tom is not very clever and stupid, this document prepares you for effective, safe support in MKIL operations. Review it regularly! However, if you have any question, please still ask TOM, complain find Ada</p>
+        </div>
+      </details>
+
+      <!-- 操作按鈕 -->
+      <div class="mt-16 text-center no-print space-y-4 md:space-y-0 md:space-x-6">
+        <button onclick="generatePDF()" class="w-full md:w-auto btn-primary bg-green-600 text-white px-8 py-5 rounded-lg shadow-lg hover:bg-green-700 text-lg">Download as PDF</button>
+        <button onclick="window.print()" class="w-full md:w-auto btn-primary bg-blue-600 text-white px-8 py-5 rounded-lg shadow-lg hover:bg-blue-700 text-lg">Print Document</button>
+        <div class="mt-6">
+          <a href="drone.html" class="text-blue-600 hover:underline text-lg">← Back to Drone Zone</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // PDF 生成
+    function generatePDF() {
+      document.querySelectorAll('details').forEach(d => d.open = true);
+      const element = document.querySelector('main');
+      const opt = {
+        margin: 1,
+        filename: 'Supporting_Crew_Training_Document.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'cm', format: 'a4', orientation: 'portrait' }
+      };
+      html2pdf().set(opt).from(element).save();
+    }
+
+    // Expand / Collapse All
+    document.getElementById('expandAll')?.addEventListener('click', () => {
+      document.querySelectorAll('details').forEach(d => d.open = true);
+    });
+    document.getElementById('collapseAll')?.addEventListener('click', () => {
+      document.querySelectorAll('details').forEach(d => d.open = false);
+    });
+  </script>
+</body>
+</html>

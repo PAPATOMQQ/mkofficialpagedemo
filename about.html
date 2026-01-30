@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-lang="page-title">關於我們 | MapKing International</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- 自訂 CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-white text-gray-900">
+
+  <!-- Header -->
+  <header class="fixed top-0 w-full bg-white/90 backdrop-blur z-40 shadow-md">
+    <nav class="container mx-auto px-6 py-5 flex justify-between items-center">
+      <button id="mobileMenuButton" class="md:hidden text-3xl focus:outline-none z-50">☰</button>
+      <img src="assets/logo.png" alt="MapKing Logo" class="h-14">
+      <div class="hidden md:flex items-center gap-8 text-lg">
+        <a href="index.html" class="hover:text-blue-600" data-lang="home">首頁</a>
+        <a href="about.html" class="hover:text-blue-600 font-bold" data-lang="about">關於我們</a>
+        <a href="solutions.html" class="hover:text-blue-600" data-lang="solutions">解決方案</a>
+        <a href="mapdata.html" class="hover:text-blue-600" data-lang="mapdata">地圖數據服務</a>
+        <a href="drone.html" class="hover:text-blue-600" data-lang="drone">無人機專區</a>
+        <a href="news.html" class="hover:text-blue-600" data-lang="news">新聞與洞察</a>
+        <a href="contact.html" class="hover:text-blue-600" data-lang="contact">聯絡我們</a>
+        <a href="etaxi.html" class="hover:text-blue-600" data-lang="etaxi">eTaxi 平台</a>
+        <select id="langSelect" class="bg-transparent outline-none border border-gray-300 rounded px-3 py-1 text-sm">
+          <option value="zh-Hant">繁</option>
+          <option value="zh-Hans">簡</option>
+          <option value="en">EN</option>
+          <option value="ms">MY</option>
+        </select>
+      </div>
+      <div class="md:hidden w-10"></div>
+    </nav>
+
+    <div id="mobileMenuOverlay" class="fixed inset-0 bg-black/70 hidden z-40"></div>
+
+    <div id="mobileMenu" class="fixed inset-y-0 left-0 w-72 bg-white/98 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col backdrop-blur-md">
+      <div class="p-6 flex justify-between items-center border-b border-gray-200">
+        <img src="assets/logo.png" alt="Logo" class="h-10">
+        <button id="mobileMenuClose" class="text-3xl focus:outline-none">✕</button>
+      </div>
+      <div class="flex flex-col gap-6 p-6 text-lg bg-white flex-1">
+        <a href="index.html" class="hover:text-blue-600" data-lang="home">首頁</a>
+        <a href="about.html" class="hover:text-blue-600 font-bold" data-lang="about">關於我們</a>
+        <a href="solutions.html" class="hover:text-blue-600" data-lang="solutions">解決方案</a>
+        <a href="mapdata.html" class="hover:text-blue-600" data-lang="mapdata">地圖數據服務</a>
+        <a href="drone.html" class="hover:text-blue-600" data-lang="drone">無人機專區</a>
+        <a href="news.html" class="hover:text-blue-600" data-lang="news">新聞與洞察</a>
+        <a href="contact.html" class="hover:text-blue-600" data-lang="contact">聯絡我們</a>
+        <a href="etaxi.html" class="hover:text-blue-600" data-lang="etaxi">eTaxi 平台</a>
+        <select id="langSelectMobile" class="mt-8 bg-white border border-gray-300 rounded px-3 py-2 text-sm">
+          <option value="zh-Hant">繁</option>
+          <option value="zh-Hans">簡</option>
+          <option value="en">EN</option>
+          <option value="ms">MY</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-32 pb-20 bg-gradient-to-b from-blue-50 to-white text-center">
+    <div class="container mx-auto px-6">
+      <h1 class="text-4xl md:text-6xl font-bold text-gray-900" data-lang="hero-title">關於我們</h1>
+      <p class="mt-6 text-xl md:text-2xl text-gray-700 max-w-4xl mx-auto" data-lang="hero-subtitle">亞洲領先的地理資訊與智慧移動技術專家</p>
+    </div>
+  </section>
+
+  <!-- 公司介紹（左圖右文） -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-6 max-w-6xl">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- 左側圖片（恢復你原本的路徑） -->
+        <div class="order-2 lg:order-1">
+          <img src="assets/about-hero.jpg" alt="MapKing Company" class="rounded-2xl shadow-2xl w-full object-cover">
+        </div>
+        <!-- 右側文字 -->
+        <div class="order-1 lg:order-2">
+          <h2 class="text-3xl md:text-4xl font-bold mb-8" data-lang="company-title">公司簡介</h2>
+          <p class="text-lg text-gray-700 leading-relaxed" data-lang="company-desc">
+            MapKing International Limited 成立於1996年，總部位於香港，是專注於地理資訊系統（GIS）、車隊管理、高精地圖數據及無人機服務的科技公司。<br><br>
+            透過 MapAsia.com 平台，我們提供亞洲最全面的高精度地圖數據，已成為全球多家知名導航應用及智慧城市項目的核心供應商。<br><br>
+            業務覆蓋香港、中國大陸、馬來西亞、新加坡等地，與 Google、Apple、Tencent 等國際企業建立長期合作關係。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 願景使命價值觀 -->
+  <section class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-16" data-lang="values-title">願景 · 使命 · 核心價值</h2>
+      <div class="grid md:grid-cols-3 gap-12 max-w-6xl mx-auto">
+        <div class="bg-white rounded-2xl p-10 shadow-xl text-center hover:shadow-2xl transition">
+          <h3 class="text-2xl font-bold mb-6" data-lang="vision-title">願景</h3>
+          <p class="text-gray-700" data-lang="vision">成為亞洲領先的智慧移動與智慧城市技術供應商</p>
+        </div>
+        <div class="bg-white rounded-2xl p-10 shadow-xl text-center hover:shadow-2xl transition">
+          <h3 class="text-2xl font-bold mb-6" data-lang="mission-title">使命</h3>
+          <p class="text-gray-700" data-lang="mission">透過創新地理資訊技術，提升企業效率與城市可持續發展</p>
+        </div>
+        <div class="bg-white rounded-2xl p-10 shadow-xl text-center hover:shadow-2xl transition">
+          <h3 class="text-2xl font-bold mb-6" data-lang="values-title">核心價值</h3>
+          <p class="text-gray-700" data-lang="values">專業 · 創新 · 可靠 · 以客戶為中心</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 bg-blue-600 text-white text-center">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold mb-8" data-lang="cta-title">加入我們，一起創造未來</h2>
+      <a href="contact.html" class="bg-white text-blue-600 px-10 py-5 rounded-lg text-xl font-semibold hover:bg-gray-100 transition" data-lang="cta">聯絡我們</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="container mx-auto px-6 text-center">
+      <p data-lang="copyright">© 2025 MapKing International Limited. 版權所有。</p>
+    </div>
+  </footer>
+
+  <!-- 共用 JS -->
+  <script src="js/script.js"></script>
+  <script src="js/cms-loader.js"></script>
+
+  <!-- 關於我們頁專屬翻譯 -->
+  <script>
+    const translations = {
+      'zh-Hant': {
+        'page-title': '關於我們 | MapKing International',
+        'home': '首頁', 'about': '關於我們', 'solutions': '解決方案', 'mapdata': '地圖數據服務',
+        'drone': '無人機專區', 'news': '新聞與洞察', 'contact': '聯絡我們', 'etaxi': 'eTaxi 平台',
+        'hero-title': '關於我們',
+        'hero-subtitle': '亞洲領先的地理資訊與智慧移動技術專家',
+        'company-title': '公司簡介',
+        'company-desc': 'MapKing International Limited 成立於1996年，總部位於香港，是專注於地理資訊系統（GIS）、車隊管理、高精地圖數據及無人機服務的科技公司。<br><br>透過 MapAsia.com 平台，我們提供亞洲最全面的高精度地圖數據，已成為全球多家知名導航應用及智慧城市項目的核心供應商。<br><br>業務覆蓋香港、中國大陸、馬來西亞、新加坡等地，與 Google、Apple、Tencent 等國際企業建立長期合作關係。',
+        'vision-title': '願景',
+        'vision': '成為亞洲領先的智慧移動與智慧城市技術供應商',
+        'mission-title': '使命',
+        'mission': '透過創新地理資訊技術，提升企業效率與城市可持續發展',
+        'values-title': '核心價值',
+        'values': '專業 · 創新 · 可靠 · 以客戶為中心',
+        'cta-title': '加入我們，一起創造未來',
+        'cta': '聯絡我們',
+        'copyright': '© 2025 MapKing International Limited. 版權所有。'
+      },
+      'en': {
+        'page-title': 'About Us | MapKing International',
+        'hero-title': 'About Us',
+        'hero-subtitle': 'Leading Expert in Geographic Information and Smart Mobility Technology in Asia',
+        'company-title': 'Company Profile',
+        'company-desc': 'MapKing International Limited was established in 1996 and headquartered in Hong Kong. We specialize in Geographic Information Systems (GIS), fleet management, high-precision map data, and drone services.<br><br>Through the MapAsia.com platform, we provide the most comprehensive high-precision map data in Asia and have become a core supplier for many well-known global navigation applications and smart city projects.<br><br>Our business covers Hong Kong, Mainland China, Malaysia, Singapore, and other regions, establishing long-term partnerships with international companies such as Google, Apple, and Tencent.',
+        'vision-title': 'Vision',
+        'vision': 'To become the leading provider of smart mobility and smart city technologies in Asia',
+        'mission-title': 'Mission',
+        'mission': 'To enhance enterprise efficiency and sustainable urban development through innovative geographic information technology',
+        'values-title': 'Core Values',
+        'values': 'Professional · Innovative · Reliable · Customer-Centric',
+        'cta-title': 'Join Us to Create the Future Together',
+        'cta': 'Contact Us',
+        'copyright': '© 2025 MapKing International Limited. All Rights Reserved.'
+      },
+      'ms': {
+        'page-title': 'Tentang Kami | MapKing International',
+        'hero-title': 'Tentang Kami',
+        'hero-subtitle': 'Pakar Terkemuka Asia dalam Maklumat Geografi dan Teknologi Mobiliti Pintar',
+        'company-title': 'Profil Syarikat',
+        'company-desc': 'MapKing International Limited ditubuhkan pada tahun 1996 dan beribu pejabat di Hong Kong. Kami pakar dalam Sistem Maklumat Geografi (GIS), pengurusan armada, data peta ketepatan tinggi dan perkhidmatan drone.<br><br>Melalui platform MapAsia.com, kami menyediakan data peta ketepatan tinggi paling komprehensif di Asia dan telah menjadi pembekal teras bagi pelbagai aplikasi navigasi terkenal global serta projek bandar pintar.<br><br>Perniagaan kami meliputi Hong Kong, Tanah Besar China, Malaysia, Singapura dan lain-lain, menjalin kerjasama jangka panjang dengan syarikat antarabangsa seperti Google, Apple, Tencent dan lain-lain.',
+        'vision-title': 'Visi',
+        'vision': 'Menjadi pembekal teknologi mobiliti pintar dan bandar pintar terkemuka di Asia',
+        'mission-title': 'Misi',
+        'mission': 'Melalui teknologi maklumat geografi inovatif, meningkatkan kecekapan perusahaan dan pembangunan bandar yang mampan',
+        'values-title': 'Nilai Teras',
+        'values': 'Profesional · Inovatif · Boleh Dipercayai · Berorientasikan Pelanggan',
+        'cta-title': 'Sertai Kami untuk Mencipta Masa Depan Bersama',
+        'cta': 'Hubungi Kami',
+        'copyright': '© 2025 MapKing International Limited. Hak Cipta Terpelihara.'
+      }
+    };
+  </script>
+</body>
+</html>
